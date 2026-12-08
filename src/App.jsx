@@ -16,7 +16,7 @@ import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import CookiesPage from './pages/CookiesPage';
 import ContactPage from './pages/ContactPage';
-import SupportPage from './SupportPage';
+import SupportPage from './pages/SupportPage';
 import PageHero from './components/PageHero';
 import LazySection from './components/LazySection';
 import { Link } from 'react-router-dom';
