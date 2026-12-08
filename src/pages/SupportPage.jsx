@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LazySection from '../components/LazySection';
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
+import { SlideToConfirm } from '../components/SlideToConfirm';
 import { EMAIL, OFFICE_ADDRESS, saveTopic, submitEnquiry, whatsappUrl } from '../lib/utils';
 
 const faqs = [
@@ -53,6 +54,7 @@ const faqs = [
 ];
 
 export default function SupportPage() {
+  const formRef = useRef(null);
   const [status, setStatus] = useState({ type: '', message: '' });
   const [sending, setSending] = useState(false);
 
@@ -102,7 +104,7 @@ export default function SupportPage() {
           <div>
             <h2>Frequently asked questions</h2>
             {faqs.map((faq, index) => (
-              <details key={faq.question} open={index === 0}>
+              <details className="faq-item" key={faq.question} open={index === 0}>
                 <summary>{faq.question}</summary>
                 <p>{faq.content}</p>
               </details>
@@ -124,7 +126,7 @@ export default function SupportPage() {
             </div>
           </div>
 
-          <form onSubmit={handleSupportSubmit} aria-label="Technical support request form">
+          <form ref={formRef} onSubmit={handleSupportSubmit} aria-label="Technical support request form">
             <h2>Support request form</h2>
             <label>
               Your name
@@ -151,9 +153,19 @@ export default function SupportPage() {
               <textarea name="issue" required rows={5} />
             </label>
             <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <button className="btn" type="submit" disabled={sending}>
-              {sending ? 'Sending…' : 'Submit support request'}
-            </button>
+            {sending ? (
+              <p className="form-pending" role="status">Sending your support request…</p>
+            ) : (
+              <div className="slide-submit">
+                <SlideToConfirm
+                  width={240}
+                  fullWidth
+                  actionLabel="send request"
+                  slideLabel="Slide to send"
+                  onConfirm={() => formRef.current?.requestSubmit()}
+                />
+              </div>
+            )}
             {status.message ? (
               <p className={status.type === 'success' ? 'form-success' : 'form-error'} role="status">
                 {status.message}

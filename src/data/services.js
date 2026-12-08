@@ -3,31 +3,43 @@ export const serviceMeta = {
     title: 'E-Signature',
     description: 'Send, sign and store agreements digitally with XRX.',
     topic: 'Document management / E-Signature',
+    image: '/images/news/streamline-your-workflow-with-xrx-technologies-cutting-edge-document-scanning-and-indexing-software.webp',
+    imageAlt: 'Document scanning and indexing workflow, representative image',
   },
   'docushare-go': {
     title: 'Xerox DocuShare Go',
     description: 'Cloud document management for business files.',
     topic: 'Document management / E-Signature',
+    image: '/images/news/streamline-your-workflow-with-xrx-technologies-document-management-systems.webp',
+    imageAlt: 'Document management systems, representative image',
   },
   'it-support': {
     title: 'IT support & managed IT',
     description: 'Responsive support and proactive monitoring for workplaces.',
     topic: 'IT support and managed services',
+    image: '/images/news/enhancing-business-connectivity-and-collaboration-network-infrastructure-and-unified-communications-by-xrx-technologies-limited.webp',
+    imageAlt: 'Network infrastructure and communications, representative image',
   },
   unibind: {
     title: 'UniBind',
     description: 'Secure, professional document binding.',
     topic: 'Printing equipment and accessories',
+    image: '/images/products/document-binders.jpg',
+    imageAlt: 'Bound office documents, representative of UniBind services',
   },
   retail: {
     title: 'Retail & Business Centre',
     description: 'Walk-in printing and business centre services.',
     topic: 'Request a quote',
+    image: '/images/products/xerox-cq-8900.jpg',
+    imageAlt: 'Representative office printing equipment',
   },
   'document-management': {
     title: 'Document management',
     description: 'Options for organising and accessing information.',
     topic: 'Document management / E-Signature',
+    image: '/images/news/unlocking-efficiency-and-security-the-importance-of-document-management-systems.webp',
+    imageAlt: 'Document management systems, representative image',
   },
 };
 

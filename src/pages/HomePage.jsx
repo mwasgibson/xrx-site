@@ -1,20 +1,20 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { Carousel } from '../components/Carousel';
 import LazySection from '../components/LazySection';
 import Seo from '../components/Seo';
-import Card from '../components/Card';
 import { saveTopic, whatsappUrl } from '../lib/utils';
 import { partnerLogos, testimonials } from '../data/catalog';
 
 function HeroImage() {
   return (
-    <div className="hero-art" aria-hidden="true">
+    <div className="hero-art">
       <img
-        src="/images/products/xerox-cq-8900.jpg"
-        alt=""
+        src="/images/products/altalink-b8100-bg2.jpg"
+        alt="Xerox AltaLink multifunction printer in an office"
         width="720"
         height="610"
-        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        fetchPriority="high"
       />
     </div>
   );
@@ -30,7 +30,7 @@ export default function HomePage() {
       />
 
       <section className="hero">
-        <div className="wrap" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: 'clamp(28px,4vw,56px)', alignItems: 'center', padding: '72px 0 64px' }}>
+        <div className="wrap hero-layout">
           <div className="hero-copy">
             <p className="eyebrow">
               <span>XRX Technologies</span> · Westlands, Nairobi
@@ -54,7 +54,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <LazySection>
+      <LazySection as="div">
         <section>
           <div className="wrap">
             <p className="eyebrow section-eyebrow">What we supply</p>
@@ -62,37 +62,17 @@ export default function HomePage() {
             <p className="sub">
               From office printers and genuine Xerox toner to document workflows and managed IT — one partner for the full stack.
             </p>
-            <div className="grid feature-grid">
-              <Card
-                title="Xerox printers & MFPs"
-                text="Colour and mono multifunction devices for workgroups and departments. Model list and photography pending final client pack."
-                to="/products/printers"
-                link="Browse printers"
-              />
-              <Card
-                title="Genuine toners & supplies"
-                text="Original Xerox consumables matched to your machine model, with guidance on correct part numbers."
-                to="/products/toners"
-                link="Toner & supplies"
-              />
-              <Card
-                title="Document solutions"
-                text="DocuShare Go, e-signature and scanning workflows that reduce paper and speed approvals."
-                to="/services"
-                link="View services"
-              />
-              <Card
-                title="IT support"
-                text="Managed support for the systems that keep your office running — from print queues to endpoints."
-                to="/services/it-support"
-                link="IT services"
+            <div className="home-carousel">
+              <Carousel
+                responsive
+                label="Featured XRX products and services"
               />
             </div>
           </div>
         </section>
       </LazySection>
 
-      <LazySection>
+      <LazySection as="div">
         <section className="band">
           <div className="wrap">
             <p className="eyebrow section-eyebrow" style={{ color: '#c8ced1' }}>
@@ -106,7 +86,7 @@ export default function HomePage() {
               <Link className="btn" to="/about">
                 About XRX <ArrowRight size={18} />
               </Link>
-              <Link className="btn ghost" to="/support" style={{ color: 'var(--on-dk)', borderColor: '#777' }}>
+              <Link className="btn ghost" to="/support">
                 Customer support
               </Link>
             </div>
@@ -114,37 +94,72 @@ export default function HomePage() {
         </section>
       </LazySection>
 
-      <LazySection>
+      <LazySection as="div">
         <section>
           <div className="wrap">
             <p className="eyebrow section-eyebrow">Partners</p>
             <h2>Technology we work with</h2>
             <p className="sub">Representative partner marks — final logo set pending confirmation.</p>
-            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(140px,1fr))', gap: 16 }}>
-              {(partnerLogos || []).slice(0, 8).map(([name]) => (
-                <div key={name} className="partner-badge" style={{ padding: 16, textAlign: 'center' }}>
-                  <b>{name}</b>
-                </div>
-              ))}
+            <div className="marquee partner-marquee" aria-label="Technology partner logos">
+              <div className="marquee-track">
+                {[false, true].map((duplicate) => (
+                  <ul className="marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+                    {partnerLogos.map(([name, src]) => (
+                      <li className="partner-logo" key={name}>
+                        <img
+                          src={src}
+                          alt={duplicate ? '' : name}
+                          loading="lazy"
+                          decoding="async"
+                          width="160"
+                          height="72"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
             </div>
           </div>
         </section>
       </LazySection>
 
-      <LazySection>
+      <LazySection as="div">
         <section>
           <div className="wrap">
             <p className="eyebrow section-eyebrow">What clients say</p>
             <h2>Testimonials</h2>
             <p className="sub">Placeholder quotes until XRX supplies approved client feedback.</p>
-            <div className="grid">
-              {(testimonials || []).slice(0, 3).map((t) => (
-                <blockquote key={t.who} className="quote-card">
-                  <p>“{t.quote}”</p>
-                  <div className="who">{t.who}</div>
-                </blockquote>
-              ))}
+            <div className="marquee testimonial-marquee" aria-label="Client testimonials">
+              <div className="marquee-track">
+                {[false, true].map((duplicate) => (
+                  <div className="marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+                    {testimonials.slice(0, 3).map((testimonial) => (
+                      <blockquote key={testimonial.who} className="testimonial-item">
+                        <p>“{testimonial.quote}”</p>
+                        <div className="who">{testimonial.who}</div>
+                      </blockquote>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
+          </div>
+        </section>
+      </LazySection>
+
+      <LazySection as="div">
+        <section className="band quote-cta-band">
+          <div className="wrap band-layout">
+            <div>
+              <h2>Need pricing or a device recommendation?</h2>
+              <p>
+                Share your print volume, machine model or document workflow challenge and our team will prepare a tailored quote.
+              </p>
+            </div>
+            <Link className="btn" to="/contact" onClick={() => saveTopic('Request a quote')}>
+              Request a quote <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </section>
       </LazySection>

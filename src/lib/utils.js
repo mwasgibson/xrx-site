@@ -18,18 +18,12 @@ export function readTopic() {
 
 export const BUSINESS_HOURS = 'Mon–Fri, 8:30 AM – 5:00 PM EAT';
 export const OFFICE_ADDRESS = 'Centenary House, 2nd Floor, Ring Road, Westlands, Nairobi';
-export const PHONE_PRIMARY = '+254 (20) 4211 000';
-export const PHONE_MOBILE = '+254 768 608 806';
-export const PHONE_MOBILE_E164 = '254768608806';
+export const PHONE_PRIMARY = '+254 204 211 000';
+export const PHONE_MOBILE = '+254 768 638 806';
+export const PHONE_MOBILE_E164 = '254768638806';
 export const EMAIL = 'info@xrxtechnologies.co.ke';
-
-export const SOCIAL = {
-  // Replace with confirmed profile URLs when XRX provides them
-  facebook: 'https://www.facebook.com/',
-  x: 'https://x.com/',
-  instagram: 'https://www.instagram.com/',
-  linkedin: 'https://www.linkedin.com/',
-};
+export const GOOGLE_MAPS_URL = 'https://www.google.com/maps/place/XRX+Technologies+Limited+%28Xerox+Kenya%29/@-1.2667001,36.8015556,17z/data=!3m1!4b1!4m6!3m5!1s0x182f1715590d5607:0xf78e33581b17c7ed!8m2!3d-1.2667001!4d36.8015556!16s%2Fg%2F1tcwzlmk?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D';
+export const GOOGLE_MAPS_EMBED_URL = 'https://maps.google.com/maps?q=-1.2667001,36.8015556&z=17&output=embed';
 
 export function whatsappUrl(message = "Hello XRX Technologies, I'd like to enquire.") {
   return `https://wa.me/${PHONE_MOBILE_E164}?text=${encodeURIComponent(message)}`;

@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, X } from 'lucide-react';
+import { SlideToConfirm } from './SlideToConfirm';
 import { EMAIL, PHONE_MOBILE, whatsappUrl } from '../lib/utils';
 
 const REPLIES = [
@@ -25,9 +26,22 @@ const REPLIES = [
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
+  const [footerVisible, setFooterVisible] = useState(false);
   const [log, setLog] = useState([
     { role: 'bot', text: 'Hi — ask about quotes, toners, support or our Westlands office. For live help use WhatsApp.' },
   ]);
+
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setFooterVisible(entry.isIntersecting);
+    });
+    observer.observe(footer);
+
+    return () => observer.disconnect();
+  }, []);
 
   const quick = useMemo(
     () => [
@@ -53,6 +67,8 @@ export default function ChatWidget() {
     setInput('');
     respond(text);
   }
+
+  if (!open && footerVisible) return null;
 
   return (
     <div style={{ position: 'fixed', right: 18, bottom: 18, zIndex: 40 }}>
@@ -123,10 +139,13 @@ export default function ChatWidget() {
               Send
             </button>
           </form>
-          <div style={{ padding: '0 12px 12px', display: 'flex', gap: 10, fontSize: 12 }}>
-            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--or)' }}>
-              WhatsApp
-            </a>
+          <div className="chat-actions">
+            <SlideToConfirm
+              width={260}
+              actionLabel="WhatsApp"
+              slideLabel="Slide to WhatsApp"
+              onConfirm={() => window.open(whatsappUrl(), '_blank', 'noopener,noreferrer')}
+            />
             <Link to="/contact" style={{ color: 'var(--or)' }} onClick={() => setOpen(false)}>
               Contact form
             </Link>

@@ -66,6 +66,7 @@ export function SlideToConfirm({
      arrow's — is a fraction of the travel rather than a fixed
      number of pixels, so all of it follows this. */
   width = SPAN,
+  fullWidth = false,
   actionLabel = "WhatsApp",
   slideLabel,
   onConfirm,
@@ -73,6 +74,7 @@ export function SlideToConfirm({
   corner?: number;
   speed?: number;
   width?: number;
+  fullWidth?: boolean;
   actionLabel?: string;
   slideLabel?: string;
   onConfirm?: () => void;
@@ -80,12 +82,29 @@ export function SlideToConfirm({
   const [done, setDone] = useState(false);
   const [held, setHeld] = useState(false);
   const [hot, setHot] = useState(false);
+  const [measuredWidth, setMeasuredWidth] = useState<number | null>(null);
+  const root = useRef<HTMLDivElement | null>(null);
   const track = useRef<HTMLDivElement | null>(null);
   /* the live grab. A ref rather than state for the reason every
      drag on this bench uses one: it changes on every frame of a
      gesture, which is exactly the value that must not render. */
   const grip = useRef<{ id: number; grab: number | null; moved: boolean } | null>(null);
   const beat = useRef(0);
+
+  useEffect(() => {
+    if (!fullWidth || !root.current) return;
+
+    const element = root.current;
+    const measure = () => {
+      const nextWidth = Math.round(element.getBoundingClientRect().width);
+      setMeasuredWidth((current) => current === nextWidth ? current : nextWidth);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    measure();
+
+    return () => observer.disconnect();
+  }, [fullWidth]);
 
   const x = useMotionValue(0);
   /* ── where the handle planted itself ─────────────────────
@@ -132,7 +151,9 @@ export function SlideToConfirm({
      changes them — so moving this knob re-derives the mark,
      the fade and the wash on the same frame the number
      changes. Nothing here has to be told the width moved. */
-  const span = clamp(Math.round(width), MIN, MAX);
+  const span = fullWidth
+    ? Math.max(MIN, measuredWidth ?? width)
+    : clamp(Math.round(width), MIN, MAX);
   const TRAVEL = span - PAD * 2 - GRIP;
 
   const r = clamp(corner, 0, CORNER);
@@ -415,7 +436,11 @@ export function SlideToConfirm({
   live.current = { move, up };
 
   return (
-    <div className="sld" style={{ width: span, height: H }}>
+    <div
+      ref={root}
+      className="sld"
+      style={{ width: fullWidth ? "100%" : span, height: H }}
+    >
       <motion.div
         className="sld-track"
         ref={track}

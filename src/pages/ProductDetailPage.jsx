@@ -30,18 +30,21 @@ export default function ProductDetailPage() {
       <Seo title={item.name} description={item.summary} path={`/products/${category}/${slug}`} />
       <PageHero title={item.name} lead={item.summary} />
       <LazySection>
-        <div className="wrap about">
-          <div>
+        <div className="wrap product-detail-row news-row">
+          <div className="news-image product-detail-media">
             <img
+              className="product-detail-image"
               src={item.image}
               alt={item.imageAlt || item.name}
               width="640"
               height="480"
-              style={{ width: '100%', borderRadius: 14, objectFit: 'cover', background: 'var(--bg2)' }}
+              loading="lazy"
+              decoding="async"
             />
           </div>
-          <div>
-            <p className="sub">{item.partNumber}</p>
+          <div className="news-copy">
+            <p className="news-category">{item.partNumber}</p>
+            <h2>Specifications</h2>
             <ul className="facts">
               {(item.specs || []).map(([label, value]) => (
                 <li key={label}>
@@ -50,7 +53,7 @@ export default function ProductDetailPage() {
                 </li>
               ))}
             </ul>
-            <div className="cta" style={{ marginTop: 24 }}>
+            <div className="cta product-detail-actions">
               <Link className="btn" to="/contact" onClick={() => saveTopic(cat.topic)}>
                 Request a quote
               </Link>

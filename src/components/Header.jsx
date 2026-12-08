@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { productCategories } from '../data/catalog';
 
 const nav = [
@@ -48,17 +48,60 @@ function Logo() {
 export default function Header() {
   const { pathname } = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuToggleRef = useRef(null);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setOpenDropdown(null);
+  }, [pathname]);
 
   return (
-    <header>
+    <header
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape') return;
+        event.preventDefault();
+        setOpenDropdown(null);
+        if (mobileMenuOpen) {
+          setMobileMenuOpen(false);
+          menuToggleRef.current?.focus();
+        }
+      }}
+    >
       <div className="wrap nav">
         <Logo />
-        <nav className="nav-links" aria-label="Primary navigation">
+        <button
+          ref={menuToggleRef}
+          className="nav-toggle"
+          type="button"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => {
+            setMobileMenuOpen((open) => !open);
+            setOpenDropdown(null);
+          }}
+        >
+          {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+        </button>
+        <nav
+          className={`nav-links${mobileMenuOpen ? ' is-open' : ''}`}
+          id="primary-navigation"
+          aria-label="Primary navigation"
+        >
           {nav.map(({ label, to, children }) => {
             const active = to === '/' ? pathname === '/' : pathname.startsWith(to);
             if (!children) {
               return (
-                <Link className={'l' + (active ? ' active' : '')} to={to} key={to}>
+                <Link
+                  className={'l' + (active ? ' active' : '')}
+                  to={to}
+                  key={to}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setOpenDropdown(null);
+                  }}
+                >
                   {label}
                 </Link>
               );
@@ -91,7 +134,13 @@ export default function Header() {
                   <ChevronDown size={14} aria-hidden="true" />
                 </summary>
                 <div className="nav-menu">
-                  <Link to={to} onClick={() => setOpenDropdown(null)}>
+                  <Link
+                    to={to}
+                    onClick={() => {
+                      setOpenDropdown(null);
+                      setMobileMenuOpen(false);
+                    }}
+                  >
                     All {label.toLowerCase()}
                   </Link>
                   {children.map(([childLabel, childTo]) => (
@@ -99,7 +148,10 @@ export default function Header() {
                       className={pathname === childTo ? 'active' : ''}
                       to={childTo}
                       key={childTo}
-                      onClick={() => setOpenDropdown(null)}
+                      onClick={() => {
+                        setOpenDropdown(null);
+                        setMobileMenuOpen(false);
+                      }}
                     >
                       {childLabel}
                     </Link>

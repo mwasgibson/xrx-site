@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import LazySection from '../components/LazySection';
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
@@ -30,14 +31,41 @@ export default function ProductCategoryPage() {
       <PageHero title={data.title} lead={data.lead} />
       <LazySection>
         <div className="wrap">
-          <div className="grid">
+          <div className="news-list collection-list">
             {data.items.map((item) => (
-              <article className="card" key={item.slug}>
-                <h3 className="card-title">{item.name}</h3>
-                <p>{item.summary}</p>
-                <Link className="go" to={`/products/${category}/${item.slug}`}>
-                  View details
+              <article className="news-row" key={item.slug}>
+                <Link
+                  className="news-image"
+                  to={`/products/${category}/${item.slug}`}
+                  aria-label={`View specifications for ${item.name}`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt || item.name}
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </Link>
+                <div className="news-copy">
+                  <p className="news-category">{data.title}</p>
+                  <h2>
+                    <Link to={`/products/${category}/${item.slug}`}>{item.name}</Link>
+                  </h2>
+                  <p>{item.summary}</p>
+                  <div className="news-meta">
+                    <span>{item.partNumber}</span>
+                    <div className="row-actions">
+                      <Link to={`/products/${category}/${item.slug}`}>
+                        View specs <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                      <Link to="/contact" onClick={() => saveTopic(data.topic)}>
+                        Request a quote
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
