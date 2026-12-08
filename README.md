@@ -25,7 +25,7 @@ Until this is set, the UI shows a clear message and users can still use email or
 ## Scripts
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `npm run dev` | Local development |
 | `npm run build` | Production build to `dist/` |
 | `npm run preview` | Preview the production build |
