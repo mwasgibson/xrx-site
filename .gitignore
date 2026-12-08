@@ -1,5 +1,4 @@
-dist
-node_modules
 .htaccess
 node_modules/
 dist/
+.htaccess/
