@@ -8,6 +8,7 @@ import { saveTopic, whatsappUrl } from '../lib/utils';
 import { testimonials } from '../data/catalog';
 import PartnerMarquee from '../components/PartnerMarquee';
 import MarqueeControls from '../components/MarqueeControls';
+import ScrollGlow from '../components/ScrollGlow';
 
 function HeroImage() {
   return (
@@ -34,6 +35,7 @@ export default function HomePage() {
       />
 
       <section className="hero">
+        <ScrollGlow />
         <div className="wrap hero-layout">
           <div className="hero-copy">
             <h1>
@@ -56,7 +58,7 @@ export default function HomePage() {
       </section>
 
       <LazySection as="div">
-        <section>
+        <section className="pre-band-fade">
           <div className="wrap">
             <h2>Products & services</h2>
             <p className="sub">
@@ -73,7 +75,8 @@ export default function HomePage() {
       </LazySection>
 
       <LazySection as="div">
-        <section className="band">
+        <section className="band band-blend">
+          <ScrollGlow />
           <div className="wrap">
             <h2>Local presence. Vendor depth.</h2>
             <p className="lead">
@@ -92,7 +95,7 @@ export default function HomePage() {
       </LazySection>
 
       <LazySection as="div">
-        <section>
+        <section className="post-band-fade">
           <div className="wrap">
             <h2>Technology we work with</h2>
             <p className="sub">Representative partner marks — final logo set pending confirmation.</p>
@@ -128,6 +131,7 @@ export default function HomePage() {
 
       <LazySection as="div">
         <section className="band quote-cta-band">
+          <ScrollGlow />
           <div className="wrap band-layout">
             <div>
               <h2>Need pricing or a device recommendation?</h2>

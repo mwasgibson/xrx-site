@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import LazySection from "./LazySection";
+import ScrollGlow from "./ScrollGlow";
 import {
   EMAIL,
   OFFICE_ADDRESS,
@@ -10,6 +11,7 @@ import {
 export default function Footer() {
   return (
     <footer>
+      <ScrollGlow />
       <LazySection as="div" className="wrap">
         <div className="foot-grid">
           <div>

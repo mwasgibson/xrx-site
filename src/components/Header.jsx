@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { productCategories } from '../data/catalog';
+import ScrollGlow from './ScrollGlow';
 
 const nav = [
   { label: 'Home', to: '/' },
@@ -77,6 +78,7 @@ export default function Header() {
         }
       }}
     >
+      <ScrollGlow />
       <div className="wrap nav">
         <div className="nav-brand">
           <Logo />

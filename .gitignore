@@ -3,3 +3,4 @@ dist/
 .htaccess
 .env
 dist-server/
+.DS_Store

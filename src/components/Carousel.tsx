@@ -264,7 +264,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
    their top or bottom edge, and the card reading as a card
    rather than as a slat is worth the last few rows. */
 const CARD_W = 320;
-const CARD_H = 370;
+const CARD_H = 470;
 
 /* ── the frame, and it is only a frame ─────────────────────
    No box, no clip, no mask. Nothing here hides its overflow,
@@ -302,7 +302,7 @@ const CARD_H = 370;
    which is the thing the ResizeObserver on the wall and the
    overlay would both do. */
 const STAGE_W = 640;
-const STAGE_H = 450;
+const STAGE_H = 550;
 
 const ORBIT = 195;
 /* ── how much smaller the back of the ring is ──────────────
