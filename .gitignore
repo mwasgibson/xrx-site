@@ -2,3 +2,4 @@ node_modules/
 dist/
 .htaccess
 .env
+dist-server/

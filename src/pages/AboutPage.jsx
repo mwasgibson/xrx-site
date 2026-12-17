@@ -3,7 +3,8 @@ import LazySection from '../components/LazySection';
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
 import { BUSINESS_HOURS, OFFICE_ADDRESS, saveTopic } from '../lib/utils';
-import { milestones, partners, teamMembers } from '../data/catalog';
+import { milestones, teamMembers } from '../data/catalog';
+import PartnerMarquee from '../components/PartnerMarquee';
 
 export default function AboutPage() {
   return (
@@ -86,14 +87,7 @@ export default function AboutPage() {
           <div className="wrap">
             <h2>Certifications & partnerships</h2>
             <p className="sub">Partner roles and certification details are pending confirmation from XRX.</p>
-            <ul className="partner-text-list">
-              {partners.map(([name, role]) => (
-                <li key={name}>
-                  <strong>{name}</strong>
-                  <span>{role}</span>
-                </li>
-              ))}
-            </ul>
+            <PartnerMarquee label="Certifications and partner logos" />
           </div>
         </section>
       </LazySection>

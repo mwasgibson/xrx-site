@@ -1,25 +1,40 @@
 import { useEffect } from 'react';
 
 const SITE = 'XRX Technologies';
+const ORIGIN = 'https://www.xrxtechnologies.co.ke';
+const DEFAULT_IMAGE = `${ORIGIN}/images/xrx-logo.png`;
 const DEFAULT_DESCRIPTION =
   'Xerox printers, genuine toners, document management, E-Signature and IT support from Westlands, Nairobi.';
 
+export function canonicalUrl(path = '') {
+  if (!path) return '';
+  return path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path.replace(/\/+$/, '')}/`;
+}
+
 /**
- * Lightweight per-route SEO for the SPA (document title + meta description + og tags).
- * For stronger SEO later, add prerender/SSG for critical routes.
+ * Per-route SEO. Works in two places:
+ *  - at build time (scripts/prerender.mjs): the head values are captured and written into each page's static HTML
+ *  - in the browser: the document head is updated on client-side navigation
  */
 export default function Seo({
   title,
   description = DEFAULT_DESCRIPTION,
   path = '',
   noIndex = false,
+  jsonLd = null,
 }) {
+  const fullTitle = title ? (title.includes('XRX') ? title : `${title} | ${SITE}`) : `${SITE} | Smart Solutions. Focused Expertise.`;
+  const url = canonicalUrl(path);
+
+  if (typeof document === 'undefined') {
+    globalThis.__XRX_HEAD__ = { title: fullTitle, description, url, path, noIndex, jsonLd, image: DEFAULT_IMAGE };
+  }
+
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE}` : `${SITE} | Smart Solutions. Focused Expertise.`;
     document.title = fullTitle;
 
-    const ensureMeta = (selector, attr, key, content) => {
-      let el = document.querySelector(selector);
+    const setMeta = (attr, key, content) => {
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
       if (!el) {
         el = document.createElement('meta');
         el.setAttribute(attr, key);
@@ -28,16 +43,19 @@ export default function Seo({
       el.setAttribute('content', content);
     };
 
-    ensureMeta('meta[name="description"]', 'name', 'description', description);
-    ensureMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle);
-    ensureMeta('meta[property="og:description"]', 'property', 'og:description', description);
-    ensureMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
-    ensureMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary');
+    setMeta('name', 'description', description);
+    setMeta('property', 'og:title', fullTitle);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:site_name', SITE);
+    setMeta('property', 'og:locale', 'en_KE');
+    setMeta('property', 'og:image', DEFAULT_IMAGE);
+    setMeta('name', 'twitter:card', 'summary');
+    setMeta('name', 'robots', noIndex ? 'noindex,nofollow' : 'index,follow');
 
-    if (path) {
-      const url = `https://www.xrxtechnologies.co.ke${path}`;
-      ensureMeta('meta[property="og:url"]', 'property', 'og:url', url);
-      let canonical = document.querySelector('link[rel="canonical"]');
+    if (url) {
+      setMeta('property', 'og:url', url);
+      let canonical = document.head.querySelector('link[rel="canonical"]');
       if (!canonical) {
         canonical = document.createElement('link');
         canonical.setAttribute('rel', 'canonical');
@@ -46,13 +64,19 @@ export default function Seo({
       canonical.setAttribute('href', url);
     }
 
-    if (noIndex) {
-      ensureMeta('meta[name="robots"]', 'name', 'robots', 'noindex,nofollow');
-    } else {
-      const robots = document.querySelector('meta[name="robots"]');
-      if (robots) robots.setAttribute('content', 'index,follow');
+    let ld = document.head.querySelector('script[data-xrx-jsonld]');
+    if (jsonLd) {
+      if (!ld) {
+        ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.setAttribute('data-xrx-jsonld', '');
+        document.head.appendChild(ld);
+      }
+      ld.textContent = JSON.stringify(jsonLd);
+    } else if (ld) {
+      ld.remove();
     }
-  }, [title, description, path, noIndex]);
+  }, [fullTitle, description, url, noIndex, jsonLd]);
 
   return null;
 }

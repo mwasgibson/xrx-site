@@ -1,4 +1,15 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+// useLayoutEffect warns during server rendering; fall back to useEffect there.
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /* ── inlined from lab/spring ──────────────────────── */
 /* ── one spring, for everything that settles ───────────────
@@ -90,7 +101,10 @@ function useSpring(target: number, tune = 50, instant = false) {
       vel.current += (target - cur.current) * k * dt;
       vel.current *= Math.pow(d, dt);
       cur.current += vel.current * dt;
-      if (Math.abs(target - cur.current) < 0.02 && Math.abs(vel.current) < 0.02) {
+      if (
+        Math.abs(target - cur.current) < 0.02 &&
+        Math.abs(vel.current) < 0.02
+      ) {
         cur.current = target;
         vel.current = 0;
         setAt(target);
@@ -116,11 +130,25 @@ function useSpring(target: number, tune = 50, instant = false) {
   return at;
 }
 
-/* Read once, the way the wheel and the pill nav do. A
-   preference, not a live input. */
 const stillness = () =>
   typeof window !== "undefined" &&
-  !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  (document.documentElement.hasAttribute("data-motion-reduced") ||
+    document.documentElement.hasAttribute("data-auto-motion-reduced") ||
+    document.documentElement.hasAttribute("data-hover-reduced") ||
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+
+function useMotionReduced() {
+  const [reduced, setReduced] = useState(stillness);
+  useEffect(() => {
+    const update = (event: Event) => {
+      const detail = (event as CustomEvent<{ reduced?: boolean }>).detail;
+      setReduced(detail?.reduced ?? stillness());
+    };
+    document.addEventListener("xrx-motion-change", update);
+    return () => document.removeEventListener("xrx-motion-change", update);
+  }, []);
+  return reduced;
+}
 
 /* ── inlined from lab/motion ──────────────────────── */
 /* ── elastic, as numbers a person can hold ─────────────────
@@ -150,12 +178,42 @@ const stillness = () =>
 const rate = (speed: number) => 1.6 - (speed / 100) * 1.2;
 
 /* These use local XRX assets; no Bencho pictures are copied. */
-const SHOTS: { name: string; src: string; to: string }[] = [
-  { name: "Xerox AltaLink printers", src: "/images/products/altalink-b8100-bg2.jpg", to: "/products/printers" },
-  { name: "Xerox supplies", src: "/images/products/xerox-cq-8900.jpg", to: "/products/toners" },
-  { name: "Document binding", src: "/images/products/document-binders.jpg", to: "/services/unibind" },
-  { name: "Document scanning", src: "/images/news/streamline-your-workflow-with-xrx-technologies-cutting-edge-document-scanning-and-indexing-software.webp", to: "/services/document-management" },
-  { name: "IT support", src: "/images/news/enhancing-business-connectivity-and-collaboration-network-infrastructure-and-unified-communications-by-xrx-technologies-limited.webp", to: "/services/it-support" },
+const SHOTS: {
+  name: string;
+  kind: "Product" | "Service";
+  src: string;
+  to: string;
+}[] = [
+  {
+    name: "Xerox AltaLink printers",
+    kind: "Product",
+    src: "/images/products/altalink-b8100-bg2.jpg",
+    to: "/products/printers",
+  },
+  {
+    name: "Xerox supplies",
+    kind: "Product",
+    src: "/images/products/xerox-cq-8900.jpg",
+    to: "/products/toners",
+  },
+  {
+    name: "Document binding",
+    kind: "Service",
+    src: "/images/products/document-binders.jpg",
+    to: "/services/unibind",
+  },
+  {
+    name: "Document scanning",
+    kind: "Service",
+    src: "/images/news/streamline-your-workflow-with-xrx-technologies-cutting-edge-document-scanning-and-indexing-software.webp",
+    to: "/services/document-management",
+  },
+  {
+    name: "IT support",
+    kind: "Service",
+    src: "/images/news/enhancing-business-connectivity-and-collaboration-network-infrastructure-and-unified-communications-by-xrx-technologies-limited.webp",
+    to: "/services/it-support",
+  },
 ];
 
 /* ══ Carousel ═════════════════════════════════════════════
@@ -196,7 +254,8 @@ const SHOTS: { name: string; src: string; to: string }[] = [
    pair of springs — and a single element cannot be written by
    three authors without one of them losing. */
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const clamp = (v: number, lo: number, hi: number) =>
+  Math.min(hi, Math.max(lo, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /* the card is the PICTURES' own ratio, near enough — 160x226
@@ -204,8 +263,8 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
    cent off the height. These are photographs with nothing at
    their top or bottom edge, and the card reading as a card
    rather than as a slat is worth the last few rows. */
-const CARD_W = 206;
-const CARD_H = 292;
+const CARD_W = 320;
+const CARD_H = 370;
 
 /* ── the frame, and it is only a frame ─────────────────────
    No box, no clip, no mask. Nothing here hides its overflow,
@@ -242,10 +301,10 @@ const CARD_H = 292;
    a knob would rescale the whole block every time one moved —
    which is the thing the ResizeObserver on the wall and the
    overlay would both do. */
-const STAGE_W = 476;
-const STAGE_H = 340;
+const STAGE_W = 640;
+const STAGE_H = 450;
 
-const ORBIT = 138;
+const ORBIT = 195;
 /* ── how much smaller the back of the ring is ──────────────
    Read as a percentage of the way to half size: 100 puts the
    card at the back at 0.5, which is where this sits. The knob
@@ -276,10 +335,10 @@ const SETTLE = 50;
    one of the four was hidden completely at rest. At 38 it
    clears by ten, and seeing something behind is what tells
    you the ring goes round. */
-const LEAN = 38;
+const LEAN = 48;
 
 /* how many px of drag turn the ring one position */
-const PULL = 140;
+const PULL = 170;
 
 /* how far ahead of the release the throw looks, in ms of
    travel. It is what makes a short fast flick move a card:
@@ -366,7 +425,12 @@ type Spot = { x: number; y: number; s: number; z: number };
    leaving swings out and back, the card arriving swings in
    and forward, and the one behind crosses without any of them
    knowing about the others. */
-const spotOf = (i: number, turn: number, orbit: number, depth: number): Spot => {
+const spotOf = (
+  i: number,
+  turn: number,
+  orbit: number,
+  depth: number,
+): Spot => {
   const th = (i - turn) * ((Math.PI * 2) / N);
   const f = (Math.cos(th) + 1) / 2;
   return {
@@ -414,7 +478,7 @@ export function Carousel({
      for the places the carousel is a PICTURE rather than a
      control — the Pro sheet, today — where it has to carry
      itself because nobody is going to touch it. */
-  spin = 0,
+  spin = 60,
   responsive = false,
   label = "Card carousel",
 }: {
@@ -428,7 +492,7 @@ export function Carousel({
   responsive?: boolean;
   label?: string;
 } = {}) {
-  const still = stillness();
+  const still = useMotionReduced();
 
   const slots = useRef<(HTMLDivElement | null)[]>([]);
   const frame = useRef<HTMLDivElement | null>(null);
@@ -445,17 +509,53 @@ export function Carousel({
   const turn = useRef(OPENS_ON);
   const raf = useRef(0);
   const drag = useRef<{
-    x0: number; t0: number; last: number; t: number; vx: number; moved: boolean; scale: number;
+    x0: number;
+    t0: number;
+    last: number;
+    t: number;
+    vx: number;
+    moved: boolean;
+    scale: number;
   } | null>(null);
   const suppressClick = useRef(false);
   const [held, setHeld] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [pausedByButton, setPausedByButton] = useState(false);
+  const [mediaLoaded, setMediaLoaded] = useState(false);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
+    if (mediaLoaded) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setMediaLoaded(true);
+      return;
+    }
+    const el = frame.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMediaLoaded(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mediaLoaded]);
+
+  useIsoLayoutEffect(() => {
     if (!responsive || !frame.current) return;
     const element = frame.current;
     const measure = () => {
-      const next = clamp(element.getBoundingClientRect().width / STAGE_W, 0.4, 1.4);
-      setStageScale((current) => Math.abs(current - next) < 0.001 ? current : next);
+      const next = clamp(
+        element.getBoundingClientRect().width / STAGE_W,
+        0.35,
+        1.35,
+      );
+      setStageScale((current) =>
+        Math.abs(current - next) < 0.001 ? current : next,
+      );
     };
     const observer = new ResizeObserver(measure);
     observer.observe(element);
@@ -464,13 +564,20 @@ export function Carousel({
   }, [responsive]);
 
   const paint = useCallback(() => {
-    slots.current.forEach((el, i) =>
-      el && write(el, spotOf(i, turn.current, orbit, depth), ANGLE[i % ANGLE.length]));
+    slots.current.forEach(
+      (el, i) =>
+        el &&
+        write(
+          el,
+          spotOf(i, turn.current, orbit, depth),
+          ANGLE[i % ANGLE.length],
+        ),
+    );
   }, [orbit, depth]);
 
   /* placed on mount, and again whenever a knob changes the
      arithmetic under it */
-  useLayoutEffect(paint, [paint]);
+  useIsoLayoutEffect(paint, [paint]);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
@@ -489,7 +596,14 @@ export function Carousel({
      that reel is pointer-events: none — but the pause costs a
      line and means the prop is safe anywhere. */
   useEffect(() => {
-    if (!spin || still || held) return;
+    if (!pausedByButton || typeof window === "undefined") return;
+    const resume = () => setPausedByButton(false);
+    window.addEventListener("scroll", resume, { passive: true });
+    return () => window.removeEventListener("scroll", resume);
+  }, [pausedByButton]);
+
+  useEffect(() => {
+    if (!spin || still || held || hovered || pausedByButton) return;
     let id = 0;
     let prev = 0;
     const step = (t: number) => {
@@ -501,7 +615,7 @@ export function Carousel({
     };
     id = requestAnimationFrame(step);
     return () => cancelAnimationFrame(id);
-  }, [spin, still, held, paint]);
+  }, [spin, still, held, hovered, pausedByButton, paint]);
 
   /* ── the settle ──────────────────────────────────────────
      Quart-out from wherever the ring currently is to a whole
@@ -534,8 +648,13 @@ export function Carousel({
     suppressClick.current = false;
     const scale = e.currentTarget.getBoundingClientRect().width / STAGE_W || 1;
     drag.current = {
-      x0: e.clientX, t0: turn.current, last: e.clientX,
-      t: e.timeStamp, vx: 0, moved: false, scale,
+      x0: e.clientX,
+      t0: turn.current,
+      last: e.clientX,
+      t: e.timeStamp,
+      vx: 0,
+      moved: false,
+      scale,
     };
     setHeld(true);
   };
@@ -546,7 +665,11 @@ export function Carousel({
     const dx = e.clientX - g.x0;
     if (!g.moved && Math.abs(dx) > 3) {
       g.moved = true;
-      try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* not a live pointer */ }
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        /* not a live pointer */
+      }
     }
 
     /* px per ms, smoothed against the previous reading so one
@@ -598,82 +721,115 @@ export function Carousel({
   const r = clamp(corner, 0, 40);
 
   return (
-    <div
-      ref={frame}
-      className="car-frame"
-      style={{
-        width: responsive ? "100%" : STAGE_W,
-        height: responsive ? STAGE_H * stageScale : STAGE_H,
-      }}
-    >
+    <div className="car-shell">
+      <button
+        type="button"
+        className="btn ghost car-side-btn"
+        aria-label="Previous card"
+        onClick={() => {
+          setPausedByButton(true);
+          go(-1);
+        }}
+      >
+        <ChevronLeft size={18} aria-hidden="true" />
+      </button>
       <div
-        className="car"
+        ref={frame}
+        className="car-frame"
         style={{
-          width: STAGE_W,
-          height: STAGE_H,
-          transform: responsive ? `scale(${stageScale})` : undefined,
-          transformOrigin: "top center",
+          width: responsive ? "100%" : STAGE_W,
+          height: responsive ? STAGE_H * stageScale : STAGE_H,
         }}
       >
         <div
-          className="car-track"
-          data-held={held}
-          role="group"
-          aria-label={label}
-          aria-roledescription="carousel"
-          tabIndex={0}
-          onKeyDown={key}
-          onPointerDown={down}
-          onPointerMove={move}
-          onPointerUp={up}
-          onPointerCancel={up}
-          onClickCapture={click}
+          className="car"
+          style={{
+            width: STAGE_W,
+            height: STAGE_H,
+            transform: responsive ? `scale(${stageScale})` : undefined,
+            transformOrigin: "top center",
+          }}
         >
-          {SHOTS.map((shot, i) => (
-            <div
-              key={shot.name}
-              ref={(el) => { slots.current[i] = el; }}
-              className="car-slot"
-              style={{ width: CARD_W, height: CARD_H }}
-            >
-              <a className="car-link" href={shot.to} aria-label={`View ${shot.name}`}>
-                {/* ── the drift ─────────────────────────────────
-                    Its own element, so the keyframes own this
-                    transform outright and neither the ring nor the
-                    tilt ever writes it. The period is per card and
-                    the amplitudes are the knob. */}
-                <div
-                  className="car-float"
-                  style={{
-                    /* at Float 0 the keyframes come off rather than
-                       running at zero amplitude. Identical to look
-                       at, and one of them holds a compositor layer
-                       per card for a motion the knob has just
-                       turned off. */
-                    animationName: float <= 0 ? "none" : undefined,
-                    animationDuration: `${PERIOD[i % PERIOD.length]}s`,
-                    ["--lift" as string]: `${((clamp(float, 0, 100) / 100) * 16).toFixed(2)}px`,
-                    ["--sway" as string]: `${((clamp(float, 0, 100) / 100) * 1.4).toFixed(2)}deg`,
-                  }}
+          <div
+            className="car-track"
+            data-held={held}
+            role="group"
+            aria-label={label}
+            aria-roledescription="carousel"
+            tabIndex={0}
+            onKeyDown={key}
+            onPointerEnter={() => setHovered(true)}
+            onPointerLeave={() => setHovered(false)}
+            onPointerDown={down}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={up}
+            onClickCapture={click}
+          >
+            {SHOTS.map((shot, i) => (
+              <div
+                key={shot.name}
+                ref={(el) => {
+                  slots.current[i] = el;
+                }}
+                className="car-slot"
+                style={{ width: CARD_W, height: CARD_H }}
+              >
+                <a
+                  className="car-link"
+                  href={shot.to}
+                  aria-label={`View ${shot.name}`}
                 >
-                  <Card
-                    shot={shot.src}
-                    label={shot.name}
-                    corner={r}
-                    sink={sink}
-                    /* a card under a finger that is turning the
-                       ring is not being pressed, it is being
-                       carried — and two gestures fighting for one
-                       transform is the one way this can look
-                       broken */
-                    off={held || still}
-                  />
-                </div>
-              </a>
-            </div>
-          ))}
+                  {/* ── the drift ─────────────────────────────────
+                      Its own element, so the keyframes own this
+                      transform outright and neither the ring nor the
+                      tilt ever writes it. The period is per card and
+                      the amplitudes are the knob. */}
+                  <div
+                    className="car-float"
+                    style={{
+                      /* at Float 0 the keyframes come off rather than
+                         running at zero amplitude. Identical to look
+                         at, and one of them holds a compositor layer
+                         per card for a motion the knob has just
+                         turned off. */
+                      animationName: float <= 0 ? "none" : undefined,
+                      animationDuration: `${PERIOD[i % PERIOD.length]}s`,
+                      ["--lift" as string]: `${((clamp(float, 0, 100) / 100) * 16).toFixed(2)}px`,
+                      ["--sway" as string]: `${((clamp(float, 0, 100) / 100) * 1.4).toFixed(2)}deg`,
+                    }}
+                  >
+                    <Card
+                      shot={mediaLoaded ? shot.src : ""}
+                      label={shot.name}
+                      kind={shot.kind}
+                      corner={r}
+                      sink={sink}
+                      /* a card under a finger that is turning the
+                         ring is not being pressed, it is being
+                         carried — and two gestures fighting for one
+                         transform is the one way this can look
+                         broken */
+                      off={held || still}
+                    />
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
+      <button
+        type="button"
+        className="btn ghost car-side-btn"
+        aria-label="Next card"
+        onClick={() => {
+          setPausedByButton(true);
+          go(1);
+        }}
+      >
+        <ChevronRight size={18} aria-hidden="true" />
+      </button>
     </div>
   );
 }
@@ -686,12 +842,14 @@ export function Carousel({
 function Card({
   shot,
   label,
+  kind,
   corner,
   sink,
   off,
 }: {
   shot: string;
   label: string;
+  kind: "Product" | "Service";
   corner: number;
   sink: number;
   off: boolean;
@@ -699,7 +857,7 @@ function Card({
   const skin = useRef<HTMLDivElement | null>(null);
   const [pt, setPt] = useState({ x: 0, y: 0 });
   const [on, setOn] = useState(false);
-  const still = stillness();
+  const still = useMotionReduced();
 
   /* ── the state, and there is only this ───────────────────
      Where the pointer is, as -1..1 on each axis, sprung. The
@@ -764,7 +922,7 @@ function Card({
       onPointerCancel={() => setOn(false)}
       style={{
         borderRadius: corner,
-        backgroundImage: `url(${shot})`,
+        backgroundImage: shot ? `url(${shot})` : undefined,
         /* translateZ FIRST, so the retreat is measured in the
            room's axes rather than in the card's own — after a
            rotation the card's z points off to one side and
@@ -794,6 +952,10 @@ function Card({
           backgroundImage: `radial-gradient(44% 36% at ${px.toFixed(1)}% ${py.toFixed(1)}%, rgba(9, 14, 28, ${dark.toFixed(3)}) 0%, rgba(9, 14, 28, 0) 100%), radial-gradient(54% 44% at ${(100 - px).toFixed(1)}% ${(100 - py).toFixed(1)}%, rgba(255, 255, 255, ${rim.toFixed(3)}) 0%, rgba(255, 255, 255, 0) 100%)`,
         }}
       />
+      <div className="car-caption">
+        <span className="car-kind">{kind}</span>
+        <strong className="car-title">{label}</strong>
+      </div>
     </div>
   );
 }

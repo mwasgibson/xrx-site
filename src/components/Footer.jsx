@@ -1,7 +1,11 @@
-import { Link } from 'react-router-dom';
-import { Music2 } from 'lucide-react';
-import LazySection from './LazySection';
-import { EMAIL, OFFICE_ADDRESS, PHONE_MOBILE, PHONE_PRIMARY } from '../lib/utils';
+import { Link } from "react-router-dom";
+import LazySection from "./LazySection";
+import {
+  EMAIL,
+  OFFICE_ADDRESS,
+  PHONE_MOBILE,
+  PHONE_PRIMARY,
+} from "../lib/utils";
 
 export default function Footer() {
   return (
@@ -21,7 +25,8 @@ export default function Footer() {
             </div>
             <p>Smart Solutions. Focused Expertise.</p>
             <p style={{ marginTop: 10 }}>
-              Xerox printers, genuine supplies, document solutions and IT support from Westlands, Nairobi.
+              Xerox printers, genuine supplies, document solutions and IT
+              support from Westlands, Nairobi.
             </p>
           </div>
           <div>
@@ -50,28 +55,85 @@ export default function Footer() {
           </div>
           <div>
             <h4>Contact</h4>
-            <p>{OFFICE_ADDRESS.split(', ').slice(0, 2).join(', ')}<br />Westlands, Nairobi</p>
-            <a href={`tel:${PHONE_PRIMARY.replace(/\s/g, '')}`}>{PHONE_PRIMARY}</a>
-            <a href={`tel:${PHONE_MOBILE.replace(/\s/g, '')}`}>{PHONE_MOBILE}</a>
+            <p>
+              {OFFICE_ADDRESS.split(", ").slice(0, 2).join(", ")}
+              <br />
+              Westlands, Nairobi
+            </p>
+            <a href={`tel:${PHONE_PRIMARY.replace(/\s/g, "")}`}>
+              {PHONE_PRIMARY}
+            </a>
+            <a href={`tel:${PHONE_MOBILE.replace(/\s/g, "")}`}>
+              {PHONE_MOBILE}
+            </a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <div className="social-links" aria-label="Social media">
-              <a href="https://www.facebook.com/xrxtechnologies" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-                <span className="social-glyph social-facebook" aria-hidden="true">f</span>
-              </a>
-              <a href="https://www.instagram.com/xrxtechnologiesltd?igsi=MTZvem5oNDhkb2N6Yw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-                <svg className="social-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-              <a href="https://www.linkedin.com/company/xrx-technologies/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                <span className="social-glyph social-linkedin" aria-hidden="true">in</span>
-              </a>
-              <a href="https://www.tiktok.com/@xrxtechnology?_r=1&_t=ZS-99E8hsvIlLr" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
-                <Music2 size={19} aria-hidden="true" />
-              </a>
-            </div>
+          </div>
+          <div className="social-links" aria-label="Social media">
+            <a
+              href="https://www.facebook.com/xrxtechnologies"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              title="Facebook"
+            >
+              <span className="social-glyph social-facebook" aria-hidden="true">
+                f
+              </span>
+            </a>
+            <a
+              href="https://www.instagram.com/xrxtechnologiesltd?igsi=MTZvem5oNDhkb2N6Yw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              title="Instagram"
+            >
+              <svg
+                className="social-instagram"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle
+                  cx="18"
+                  cy="6"
+                  r="1"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/company/xrx-technologies/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <span className="social-glyph social-linkedin" aria-hidden="true">
+                in
+              </span>
+            </a>
+            <a
+              href="https://www.tiktok.com/@xrxtechnology?_r=1&_t=ZS-99E8hsvIlLr"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok"
+              title="TikTok"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3 15.28 6.34 6.34 0 0 0 9.34 21.6a6.34 6.34 0 0 0 6.34-6.34V8.72a8.18 8.18 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-.85-.15Z" />
+              </svg>
+            </a>
           </div>
         </div>
         <div className="foot-bottom">

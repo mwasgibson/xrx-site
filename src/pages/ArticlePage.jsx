@@ -1,0 +1,67 @@
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import LazySection from "../components/LazySection";
+import PageHero from "../components/PageHero";
+import Seo from "../components/Seo";
+import NotFoundPage from "./NotFoundPage";
+import { newsArticles } from "../data/articles";
+
+const SITE = "https://www.xrxtechnologies.co.ke";
+
+export default function ArticlePage() {
+  const { year, month, day, slug } = useParams();
+  const article = newsArticles.find(
+    (a) => a.slug === slug && a.date === `${year}-${month}-${day}`,
+  );
+
+  if (!article) return <NotFoundPage />;
+
+  return (
+    <main id="main">
+      <Seo
+        title={article.title}
+        description={article.summary}
+        path={`/${year}/${month}/${day}/${slug}`}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "NewsArticle",
+          headline: article.title,
+          description: article.summary,
+          datePublished: article.date,
+          image: `${SITE}${article.image}`,
+        }}
+      />
+      <PageHero title={article.title} lead={article.category} />
+      <LazySection>
+        <div className="wrap">
+          <article className="news-row">
+            <div className="news-image">
+              <img
+                src={article.image}
+                alt={article.title}
+                width="480"
+                height="420"
+                decoding="async"
+              />
+            </div>
+            <div className="news-copy">
+              <p className="news-category">{article.category}</p>
+              <p>{article.summary}</p>
+              <div className="news-meta">
+                <time dateTime={article.date}>
+                  {new Date(`${article.date}T00:00:00`).toLocaleDateString(
+                    "en-KE",
+                    { day: "numeric", month: "long", year: "numeric" },
+                  )}
+                </time>
+                <Link to="/news">
+                  Back to news <ArrowLeft size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </article>
+        </div>
+      </LazySection>
+    </main>
+  );
+}

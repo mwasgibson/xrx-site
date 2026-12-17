@@ -2,9 +2,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Carousel } from '../components/Carousel';
 import LazySection from '../components/LazySection';
+import { localBusinessLd } from '../lib/seo';
 import Seo from '../components/Seo';
 import { saveTopic, whatsappUrl } from '../lib/utils';
-import { partnerLogos, testimonials } from '../data/catalog';
+import { testimonials } from '../data/catalog';
+import PartnerMarquee from '../components/PartnerMarquee';
+import MarqueeControls from '../components/MarqueeControls';
 
 function HeroImage() {
   return (
@@ -14,7 +17,7 @@ function HeroImage() {
         alt="Xerox AltaLink multifunction printer in an office"
         width="720"
         height="610"
-        fetchPriority="high"
+        fetchpriority="high"
       />
     </div>
   );
@@ -27,14 +30,12 @@ export default function HomePage() {
         title="Xerox Printers, Supplies & IT Support in Nairobi"
         description="XRX Technologies supplies Xerox printers, genuine toners, document solutions and IT support from Westlands, Nairobi."
         path="/"
+        jsonLd={localBusinessLd}
       />
 
       <section className="hero">
         <div className="wrap hero-layout">
           <div className="hero-copy">
-            <p className="eyebrow">
-              <span>XRX Technologies</span> · Westlands, Nairobi
-            </p>
             <h1>
               Smart office solutions. <em>Focused expertise.</em>
             </h1>
@@ -57,7 +58,6 @@ export default function HomePage() {
       <LazySection as="div">
         <section>
           <div className="wrap">
-            <p className="eyebrow section-eyebrow">What we supply</p>
             <h2>Products & services</h2>
             <p className="sub">
               From office printers and genuine Xerox toner to document workflows and managed IT — one partner for the full stack.
@@ -75,9 +75,6 @@ export default function HomePage() {
       <LazySection as="div">
         <section className="band">
           <div className="wrap">
-            <p className="eyebrow section-eyebrow" style={{ color: '#c8ced1' }}>
-              <span style={{ color: 'var(--or)' }}>Why XRX</span>
-            </p>
             <h2>Local presence. Vendor depth.</h2>
             <p className="lead">
               Based in Westlands with direct access to Xerox channels and a practical approach to quotes, installs and ongoing support.
@@ -97,29 +94,9 @@ export default function HomePage() {
       <LazySection as="div">
         <section>
           <div className="wrap">
-            <p className="eyebrow section-eyebrow">Partners</p>
             <h2>Technology we work with</h2>
             <p className="sub">Representative partner marks — final logo set pending confirmation.</p>
-            <div className="marquee partner-marquee" aria-label="Technology partner logos">
-              <div className="marquee-track">
-                {[false, true].map((duplicate) => (
-                  <ul className="marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-                    {partnerLogos.map(([name, src]) => (
-                      <li className="partner-logo" key={name}>
-                        <img
-                          src={src}
-                          alt={duplicate ? '' : name}
-                          loading="lazy"
-                          decoding="async"
-                          width="160"
-                          height="72"
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
-            </div>
+            <PartnerMarquee />
           </div>
         </section>
       </LazySection>
@@ -127,11 +104,11 @@ export default function HomePage() {
       <LazySection as="div">
         <section>
           <div className="wrap">
-            <p className="eyebrow section-eyebrow">What clients say</p>
             <h2>Testimonials</h2>
             <p className="sub">Placeholder quotes until XRX supplies approved client feedback.</p>
-            <div className="marquee testimonial-marquee" aria-label="Client testimonials">
-              <div className="marquee-track">
+            <MarqueeControls label="Client testimonials" period={92}>
+              <div className="marquee testimonial-marquee">
+                <div className="marquee-track">
                 {[false, true].map((duplicate) => (
                   <div className="marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
                     {testimonials.slice(0, 3).map((testimonial) => (
@@ -142,8 +119,9 @@ export default function HomePage() {
                     ))}
                   </div>
                 ))}
+                </div>
               </div>
-            </div>
+            </MarqueeControls>
           </div>
         </section>
       </LazySection>

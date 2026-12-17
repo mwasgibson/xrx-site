@@ -49,6 +49,7 @@ export default function Header() {
   const { pathname } = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuToggleRef = useRef(null);
 
   useEffect(() => {
@@ -56,8 +57,16 @@ export default function Header() {
     setOpenDropdown(null);
   }, [pathname]);
 
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
   return (
     <header
+      className={scrolled ? 'is-scrolled' : undefined}
       onKeyDown={(event) => {
         if (event.key !== 'Escape') return;
         event.preventDefault();
@@ -69,22 +78,25 @@ export default function Header() {
       }}
     >
       <div className="wrap nav">
-        <Logo />
-        <button
-          ref={menuToggleRef}
-          className="nav-toggle"
-          type="button"
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => {
-            setMobileMenuOpen((open) => !open);
-            setOpenDropdown(null);
-          }}
-        >
-          {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-        </button>
-        <nav
+        <div className="nav-brand">
+          <Logo />
+        </div>
+        <div className="nav-menu-area">
+          <button
+            ref={menuToggleRef}
+            className="nav-toggle"
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => {
+              setMobileMenuOpen((open) => !open);
+              setOpenDropdown(null);
+            }}
+          >
+            {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+          </button>
+          <nav
           className={`nav-links${mobileMenuOpen ? ' is-open' : ''}`}
           id="primary-navigation"
           aria-label="Primary navigation"
@@ -161,6 +173,7 @@ export default function Header() {
             );
           })}
         </nav>
+        </div>
       </div>
     </header>
   );
