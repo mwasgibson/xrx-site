@@ -1,14 +1,14 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { Carousel } from '../components/Carousel';
-import LazySection from '../components/LazySection';
-import { localBusinessLd } from '../lib/seo';
-import Seo from '../components/Seo';
-import { saveTopic, whatsappUrl } from '../lib/utils';
-import { testimonials } from '../data/catalog';
-import PartnerMarquee from '../components/PartnerMarquee';
-import MarqueeControls from '../components/MarqueeControls';
-import ScrollGlow from '../components/ScrollGlow';
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { Carousel } from "../components/Carousel";
+import LazySection from "../components/LazySection";
+import { localBusinessLd } from "../lib/seo";
+import Seo from "../components/Seo";
+import { saveTopic, whatsappUrl } from "../lib/utils";
+import { testimonials } from "../data/catalog";
+import PartnerMarquee from "../components/PartnerMarquee";
+import MarqueeControls from "../components/MarqueeControls";
+import FloatingBubbles from "../components/FloatingBubbles";
 
 function HeroImage() {
   return (
@@ -28,27 +28,34 @@ export default function HomePage() {
   return (
     <main id="main">
       <Seo
-        title="Xerox Printers, Supplies & IT Support in Nairobi"
+        title="Xerox Printers & IT Support in Nairobi | XRX Technologies"
         description="XRX Technologies supplies Xerox printers, genuine toners, document solutions and IT support from Westlands, Nairobi."
         path="/"
         jsonLd={localBusinessLd}
       />
 
       <section className="hero">
-        <ScrollGlow />
+        <FloatingBubbles />
         <div className="wrap hero-layout">
           <div className="hero-copy">
             <h1>
               Smart office solutions. <em>Focused expertise.</em>
             </h1>
-            <p className="lead">
-              Xerox printers and multifunction devices, genuine supplies, document management and IT support for organisations across Kenya.
-            </p>
+            <br />
             <div className="cta">
-              <Link className="btn" to="/contact" onClick={() => saveTopic('Request a quote')}>
+              <Link
+                className="btn"
+                to="/contact"
+                onClick={() => saveTopic("Request a quote")}
+              >
                 Request a quote
               </Link>
-              <a className="btn ghost" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+              <a
+                className="btn ghost"
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 WhatsApp us
               </a>
             </div>
@@ -62,13 +69,11 @@ export default function HomePage() {
           <div className="wrap">
             <h2>Products & services</h2>
             <p className="sub">
-              From office printers and genuine Xerox toner to document workflows and managed IT — one partner for the full stack.
+              From office printers and genuine Xerox toner to document workflows
+              and managed IT — one partner for the full stack.
             </p>
             <div className="home-carousel">
-              <Carousel
-                responsive
-                label="Featured XRX products and services"
-              />
+              <Carousel responsive label="Featured XRX products and services" />
             </div>
           </div>
         </section>
@@ -76,11 +81,11 @@ export default function HomePage() {
 
       <LazySection as="div">
         <section className="band band-blend">
-          <ScrollGlow />
           <div className="wrap">
             <h2>Local presence. Vendor depth.</h2>
             <p className="lead">
-              Based in Westlands with direct access to Xerox channels and a practical approach to quotes, installs and ongoing support.
+              Based in Westlands with direct access to Xerox channels and a
+              practical approach to quotes, installs and ongoing support.
             </p>
             <div className="cta" style={{ marginTop: 28 }}>
               <Link className="btn" to="/about">
@@ -98,7 +103,10 @@ export default function HomePage() {
         <section className="post-band-fade">
           <div className="wrap">
             <h2>Technology we work with</h2>
-            <p className="sub">Representative partner marks — final logo set pending confirmation.</p>
+            <p className="sub">
+              Representative partner marks — final logo set pending
+              confirmation.
+            </p>
             <PartnerMarquee />
           </div>
         </section>
@@ -108,20 +116,29 @@ export default function HomePage() {
         <section>
           <div className="wrap">
             <h2>Testimonials</h2>
-            <p className="sub">Placeholder quotes until XRX supplies approved client feedback.</p>
+            <p className="sub">
+              Placeholder quotes until XRX supplies approved client feedback.
+            </p>
             <MarqueeControls label="Client testimonials" period={92}>
               <div className="marquee testimonial-marquee">
                 <div className="marquee-track">
-                {[false, true].map((duplicate) => (
-                  <div className="marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-                    {testimonials.slice(0, 3).map((testimonial) => (
-                      <blockquote key={testimonial.who} className="testimonial-item">
-                        <p>“{testimonial.quote}”</p>
-                        <div className="who">{testimonial.who}</div>
-                      </blockquote>
-                    ))}
-                  </div>
-                ))}
+                  {[false, true].map((duplicate) => (
+                    <div
+                      className="marquee-group"
+                      key={String(duplicate)}
+                      aria-hidden={duplicate || undefined}
+                    >
+                      {testimonials.slice(0, 3).map((testimonial) => (
+                        <blockquote
+                          key={testimonial.who}
+                          className="testimonial-item"
+                        >
+                          <p>“{testimonial.quote}”</p>
+                          <div className="who">{testimonial.who}</div>
+                        </blockquote>
+                      ))}
+                    </div>
+                  ))}
                 </div>
               </div>
             </MarqueeControls>
@@ -131,15 +148,19 @@ export default function HomePage() {
 
       <LazySection as="div">
         <section className="band quote-cta-band">
-          <ScrollGlow />
           <div className="wrap band-layout">
             <div>
               <h2>Need pricing or a device recommendation?</h2>
               <p>
-                Share your print volume, machine model or document workflow challenge and our team will prepare a tailored quote.
+                Share your print volume, machine model or document workflow
+                challenge and our team will prepare a tailored quote.
               </p>
             </div>
-            <Link className="btn" to="/contact" onClick={() => saveTopic('Request a quote')}>
+            <Link
+              className="btn"
+              to="/contact"
+              onClick={() => saveTopic("Request a quote")}
+            >
               Request a quote <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>

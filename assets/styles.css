@@ -11,7 +11,8 @@
 }
 @font-face {
   font-family: "Avenir LT Pro";
-  src: url("/fonts/avenir-lt-pro/AvenirLTProLightOblique.otf") format("opentype");
+  src: url("/fonts/avenir-lt-pro/AvenirLTProLightOblique.otf")
+    format("opentype");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
@@ -53,7 +54,8 @@
 }
 @font-face {
   font-family: "Avenir LT Pro";
-  src: url("/fonts/avenir-lt-pro/AvenirLTProMediumOblique.otf") format("opentype");
+  src: url("/fonts/avenir-lt-pro/AvenirLTProMediumOblique.otf")
+    format("opentype");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
@@ -67,7 +69,8 @@
 }
 @font-face {
   font-family: "Avenir LT Pro";
-  src: url("/fonts/avenir-lt-pro/AvenirLTProHeavyOblique.otf") format("opentype");
+  src: url("/fonts/avenir-lt-pro/AvenirLTProHeavyOblique.otf")
+    format("opentype");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -81,7 +84,8 @@
 }
 @font-face {
   font-family: "Avenir LT Pro";
-  src: url("/fonts/avenir-lt-pro/AvenirLTProBlackOblique.otf") format("opentype");
+  src: url("/fonts/avenir-lt-pro/AvenirLTProBlackOblique.otf")
+    format("opentype");
   font-weight: 800;
   font-style: italic;
   font-display: swap;
@@ -89,7 +93,6 @@
 
 :root {
   color-scheme: light;
-  /* Cool gray-blue base integrated with brand orange (#F47B20) + red (#D92231) */
   --bg: #e9eef0;
   --bg2: #dfe7ea;
   --ink: #15191a;
@@ -108,16 +111,14 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-pill: 999px;
-  /* The seam tone between the gray-blue page and the black band:
-     the exact color both sides of a band boundary meet at, so the
-     gradient is continuous across the section edge. */
+  --morph: cubic-bezier(0.22, 1, 0.36, 1);
   --band-mid: color-mix(in srgb, var(--bg) 50%, var(--dk));
   --sans:
     "Avenir LT Pro", "Avenir Next", Avenir, Manrope, "Segoe UI", Arial,
     sans-serif;
   --display:
-    Poppins, "Avenir LT Pro", "Avenir Next", Avenir, Manrope, "Segoe UI",
-    Arial, sans-serif;
+    Poppins, "Avenir LT Pro", "Avenir Next", Avenir, Manrope, "Segoe UI", Arial,
+    sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -170,31 +171,28 @@ header {
   z-index: 20;
   background: var(--dk);
   color: var(--on-dk);
-  border: 1px solid transparent;
+  border: 0;
   transition:
-    top 0.28s ease,
-    width 0.28s ease,
-    border-radius 0.28s ease,
-    border-color 0.28s ease,
-    background 0.28s ease,
-    box-shadow 0.28s ease;
+    top 0.32s var(--morph),
+    width 0.32s var(--morph),
+    border-radius 0.32s var(--morph),
+    background 0.32s ease,
+    box-shadow 0.32s ease;
 }
 header::before {
   display: none;
 }
-/* Detached, once the page has been scrolled into: a floating pill
-   with its own margins, a hairline edge and a shadow, instead of a
-   bar bolted to the top. */
 header.is-scrolled {
   top: 12px;
   width: min(1500px, calc(100% - 28px));
   margin-inline: auto;
   border-radius: 18px;
-  border-color: rgba(255, 255, 255, 0.1);
   background: rgba(0, 0, 0, 0.86);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 18px 40px -18px rgba(0, 0, 0, 0.55);
 }
 header.is-scrolled .nav {
   min-height: 64px;
@@ -204,6 +202,7 @@ header.is-scrolled .nav {
   align-items: center;
   gap: 30px;
   min-height: 78px;
+  transition: min-height 0.32s var(--morph);
 }
 .nav-brand {
   margin-right: auto;
@@ -253,8 +252,6 @@ header.is-scrolled .nav {
   align-items: center;
   gap: clamp(14px, 2vw, 28px);
 }
-/* The links are their own zone: a rule and a margin keep the brand
-   on one side of the bar and the menu on the other. */
 @media (min-width: 901px) {
   .nav-links {
     padding-left: clamp(20px, 2.4vw, 34px);
@@ -430,12 +427,6 @@ header.is-scrolled .nav {
   height: 100%;
   object-fit: cover;
 }
-/* The hero's bottom edge uses the band treatment: instead of a
-   short fade to the page color (which reads as a gray seam), an
-   eased ramp runs from the hero's black to the shared seam tone
-   (--band-mid) exactly at the boundary, and the next section
-   picks the ramp up from that same tone. Continuous across the
-   section edge. */
 .hero::after {
   content: "";
   position: absolute;
@@ -502,9 +493,6 @@ h1 em {
   right: 0;
   bottom: 0;
   left: 0;
-  /* Same fine-decayed ramp as the home hero, sized to match. It
-     lands on the exact page color, so the flat section below
-     continues it with no strip of its own. */
   height: clamp(44px, 5vw, 68px);
   background: linear-gradient(
     to bottom,
@@ -532,22 +520,6 @@ h1 em {
   color: #d2d2d2;
 }
 
-/* ══ Pointer glow ═══════════════════════════════════════════
-   A soft brand light behind the content of every dark section,
-   sleeping until the pointer enters, then following it (see
-   ScrollGlow.jsx). The layer is exactly the section's bounds and
-   the light is a gradient centred on custom properties, so the
-   section edge clips it — it never crosses into a light section,
-   and where two dark sections meet (header over hero, band over
-   footer) each paints its half of the circle at the shared
-   boundary and the halves join seamlessly. The fade-in is
-   near-instant for that handoff; the fade-out is slower so a
-   crossing pointer reads as one continuous light. */
-/* position: relative makes each host the glow layer's containing
-   block (the quote band and the footer are not positioned
-   otherwise, and the layer would stretch against the wrong box).
-   The header is excluded: it is already positioned (sticky), and
-   a later relative here would override the sticky. */
 .hero,
 .page-hero,
 .band,
@@ -558,14 +530,9 @@ footer {
 .glow-layer {
   position: absolute;
   inset: 0;
-  /* above the content and painted normally (no blend mode): like
-     the carousel card's sheen, a soft rgba light laid over
-     whatever is under the cursor — visible on the black ground
-     AND on photos, unlike a screen blend which vanishes on
-     bright imagery. The section's isolation keeps it inside its
-     own bounds. */
   z-index: 2;
   pointer-events: none;
+  border-radius: inherit;
   background: radial-gradient(
     240px circle at var(--gx, 50%) var(--gy, 50%),
     rgba(244, 123, 32, 0.22),
@@ -579,12 +546,34 @@ footer {
   opacity: 1;
   transition: opacity 0.1s ease;
 }
-/* In the hero the light renders BEHIND the object: the photo
-   occludes it, so it reads as a glow cast on the black ground
-   around the image rather than a torch washing over it. The
-   hero's isolation keeps -1 above its own background. */
-.hero .glow-layer {
+
+.blob-layer {
+  position: absolute;
+  inset: 0;
   z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(244, 123, 32, 0.05) 52%,
+    rgba(244, 123, 32, 0.16) 76%,
+    transparent 100%
+  );
+  will-change: transform;
+}
+@media (max-width: 700px) {
+  .blob-lg {
+    display: none;
+  }
+  .blob {
+    max-width: 52vw;
+    max-height: 52vw;
+  }
 }
 
 /* Sections */
@@ -1316,15 +1305,8 @@ button.btn:disabled {
     transparent 100%
   );
 }
-/* The gray sections sharing each boundary: extra padding gives
-   the fade room, and the edge strip runs from transparent to the
-   seam tone so it continues seamlessly into the band's ramp.
-   The bottom side is kept tighter than the top — the space
-   below the band read as too long. */
 .pre-band-fade {
   position: relative;
-  /* the hero hands the ramp over at --band-mid; this strip
-     continues it down into the section's own gray-blue */
   padding-top: clamp(52px, 5.5vw, 76px);
   padding-bottom: clamp(84px, 9vw, 120px);
 }
@@ -1411,15 +1393,6 @@ button.btn:disabled {
 }
 .map-open-link:hover {
   color: var(--rd);
-}
-.slide-submit {
-  width: 100%;
-  max-width: 100%;
-  padding-top: 4px;
-}
-.slide-submit .sld {
-  max-width: 100%;
-  margin-inline: 0;
 }
 .form-pending {
   color: var(--mute);
@@ -1703,9 +1676,6 @@ button.btn:disabled {
     padding-top: 10px;
     padding-bottom: 10px;
   }
-  /* The wrapper dissolves so the toggle and the open menu panel are
-     direct flex items of .nav again — the same layout the wrap rules
-     were written against. */
   .nav-menu-area {
     display: contents;
   }
@@ -1891,11 +1861,6 @@ html[data-hover-reduced] .contact-action-icon {
   animation: none !important;
 }
 
-/* ══ Carousel ═══════════════════════════════════════════════
-   A row of cards that drift at rest, give under the pointer,
-   and can be thrown. Three motions on three nested elements,
-   one transform each — see the note in Carousel.tsx for why
-   they cannot share a node. */
 .home-carousel {
   display: flex;
   justify-content: center;
@@ -1955,18 +1920,6 @@ html[data-hover-reduced] .contact-action-icon {
   font-family: var(--sans);
 }
 
-/* ── the frame is only a frame ─────────────────────────────
-   No background, no clip, no mask. This was a box that cut
-   the cards at its edges, and before that a mask that faded
-   them out there, and both were answers to the question of
-   what happens to a card when it runs out of block. The cards
-   are on a ring now and never reach an edge, so the question
-   is gone and so is everything that was answering it.
-
-   Which also means nothing here forces `transform-style:
-   flat` any more — overflow and mask both did, and both were
-   safe only because the perspective sits two levels down on
-   `.car-float`. It no longer has to be. */
 .car-track {
   position: absolute;
   inset: 0;
@@ -1985,11 +1938,6 @@ html[data-hover-reduced] .contact-action-icon {
     0 0 0 4px rgba(var(--ink-rgb), 0.4);
 }
 
-/* the slot holds WHERE on the ring and the card's own resting
-   ANGLE, written per frame by the component — so it carries no
-   transition of its own, or the easing and the drag would
-   re-interpolate against each other and what you would see is
-   the transition rather than the finger */
 .car-slot {
   position: absolute;
   left: 50%;
@@ -2006,20 +1954,6 @@ html[data-hover-reduced] .contact-action-icon {
   -webkit-user-drag: none;
 }
 
-/* ── the drift ──────────────────────────────────────────────
-   Keyframes rather than a loop: a rAF per card would be a
-   permanent loop for motion nobody is watching, and a wall
-   holding several of these blocks would run a dozen. This
-   runs on the compositor and pauses itself when the tab
-   hides. The period is set per card and deliberately does not
-   divide into its neighbours' — that is what stops the row
-   breathing in unison.
-
-   The perspective lives HERE, not on the track: on the track
-   a card at the edge of the row would tilt toward the middle
-   of the stage rather than toward the finger on it. Each card
-   is its own object being touched and wants its own vanishing
-   point. */
 .car-float {
   width: 100%;
   height: 100%;
@@ -2034,9 +1968,6 @@ html[data-hover-reduced] .contact-action-icon {
   overflow: hidden;
   background-size: cover;
   background-position: center;
-  /* no transition: the tilt is sprung in the component, and a
-     transition on top would be a second opinion about how this
-     card settles */
 }
 
 .car-sheen {

@@ -1,36 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
-import { productCategories } from '../data/catalog';
-import ScrollGlow from './ScrollGlow';
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { productCategories } from "../data/catalog";
+import ScrollGlow from "./ScrollGlow";
 
 const nav = [
-  { label: 'Home', to: '/' },
+  { label: "Home", to: "/" },
   {
-    label: 'Products',
-    to: '/products',
+    label: "Products",
+    to: "/products",
     children: Object.entries(productCategories).map(([slug, category]) => [
       category.title,
       `/products/${slug}`,
     ]),
   },
   {
-    label: 'Services',
-    to: '/services',
+    label: "Services",
+    to: "/services",
     children: [
-      ['E-Signature', '/services/e-signature'],
-      ['Xerox DocuShare Go', '/services/docushare-go'],
-      ['IT support & managed IT', '/services/it-support'],
-      ['Document management', '/services/document-management'],
-      ['UniBind', '/services/unibind'],
-      ['Retail & Business Centre', '/services/retail'],
+      ["E-Signature", "/services/e-signature"],
+      ["Xerox DocuShare Go", "/services/docushare-go"],
+      ["IT support & managed IT", "/services/it-support"],
+      ["Document management", "/services/document-management"],
+      ["UniBind", "/services/unibind"],
+      ["Retail & Business Centre", "/services/retail"],
     ],
   },
-  { label: 'About', to: '/about' },
-  { label: 'Careers', to: '/careers' },
-  { label: 'Support', to: '/support' },
-  { label: 'News', to: '/news' },
-  { label: 'Contact', to: '/contact' },
+  { label: "About", to: "/about" },
+  { label: "Careers", to: "/careers" },
+  { label: "Support", to: "/support" },
+  { label: "News", to: "/news" },
+  { label: "Contact", to: "/contact" },
 ];
 
 function Logo() {
@@ -59,17 +59,30 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled((on) => {
+        const y = window.scrollY;
+        return on ? y > 8 : y > 24;
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
     <header
-      className={scrolled ? 'is-scrolled' : undefined}
+      className={scrolled ? "is-scrolled" : undefined}
       onKeyDown={(event) => {
-        if (event.key !== 'Escape') return;
+        if (event.key !== "Escape") return;
         event.preventDefault();
         setOpenDropdown(null);
         if (mobileMenuOpen) {
@@ -88,7 +101,9 @@ export default function Header() {
             ref={menuToggleRef}
             className="nav-toggle"
             type="button"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={mobileMenuOpen}
             aria-controls="primary-navigation"
             onClick={() => {
@@ -96,85 +111,100 @@ export default function Header() {
               setOpenDropdown(null);
             }}
           >
-            {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+            {mobileMenuOpen ? (
+              <X size={24} aria-hidden="true" />
+            ) : (
+              <Menu size={24} aria-hidden="true" />
+            )}
           </button>
           <nav
-          className={`nav-links${mobileMenuOpen ? ' is-open' : ''}`}
-          id="primary-navigation"
-          aria-label="Primary navigation"
-        >
-          {nav.map(({ label, to, children }) => {
-            const active = to === '/' ? pathname === '/' : pathname.startsWith(to);
-            if (!children) {
-              return (
-                <Link
-                  className={'l' + (active ? ' active' : '')}
-                  to={to}
-                  key={to}
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setOpenDropdown(null);
-                  }}
-                >
-                  {label}
-                </Link>
-              );
-            }
-            return (
-              <details
-                className="nav-dropdown"
-                key={to}
-                open={openDropdown === to}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === 'mouse') setOpenDropdown(to);
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === 'mouse' && !event.currentTarget.contains(document.activeElement)) {
-                    setOpenDropdown((current) => (current === to ? null : current));
-                  }
-                }}
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null);
-                }}
-              >
-                <summary
-                  className={'l nav-dropdown-trigger' + (active ? ' active' : '')}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setOpenDropdown((current) => (current === to ? null : to));
-                  }}
-                >
-                  {label}
-                  <ChevronDown size={14} aria-hidden="true" />
-                </summary>
-                <div className="nav-menu">
+            className={`nav-links${mobileMenuOpen ? " is-open" : ""}`}
+            id="primary-navigation"
+            aria-label="Primary navigation"
+          >
+            {nav.map(({ label, to, children }) => {
+              const active =
+                to === "/" ? pathname === "/" : pathname.startsWith(to);
+              if (!children) {
+                return (
                   <Link
+                    className={"l" + (active ? " active" : "")}
                     to={to}
+                    key={to}
                     onClick={() => {
-                      setOpenDropdown(null);
                       setMobileMenuOpen(false);
+                      setOpenDropdown(null);
                     }}
                   >
-                    All {label.toLowerCase()}
+                    {label}
                   </Link>
-                  {children.map(([childLabel, childTo]) => (
+                );
+              }
+              return (
+                <details
+                  className="nav-dropdown"
+                  key={to}
+                  open={openDropdown === to}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") setOpenDropdown(to);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (
+                      event.pointerType === "mouse" &&
+                      !event.currentTarget.contains(document.activeElement)
+                    ) {
+                      setOpenDropdown((current) =>
+                        current === to ? null : current,
+                      );
+                    }
+                  }}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget))
+                      setOpenDropdown(null);
+                  }}
+                >
+                  <summary
+                    className={
+                      "l nav-dropdown-trigger" + (active ? " active" : "")
+                    }
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setOpenDropdown((current) =>
+                        current === to ? null : to,
+                      );
+                    }}
+                  >
+                    {label}
+                    <ChevronDown size={14} aria-hidden="true" />
+                  </summary>
+                  <div className="nav-menu">
                     <Link
-                      className={pathname === childTo ? 'active' : ''}
-                      to={childTo}
-                      key={childTo}
+                      to={to}
                       onClick={() => {
                         setOpenDropdown(null);
                         setMobileMenuOpen(false);
                       }}
                     >
-                      {childLabel}
+                      All {label.toLowerCase()}
                     </Link>
-                  ))}
-                </div>
-              </details>
-            );
-          })}
-        </nav>
+                    {children.map(([childLabel, childTo]) => (
+                      <Link
+                        className={pathname === childTo ? "active" : ""}
+                        to={childTo}
+                        key={childTo}
+                        onClick={() => {
+                          setOpenDropdown(null);
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        {childLabel}
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
+          </nav>
         </div>
       </div>
     </header>

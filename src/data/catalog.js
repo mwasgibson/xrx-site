@@ -105,7 +105,7 @@ export const productCategories = {
       {
         slug: 'unibind-thermal-binder',
         name: 'UniBind Thermal Binding System (Sample)',
-        image: '/images/products/document-binders.jpg',
+        image: '/images/products/document-binders.webp',
         imageAlt: 'Bound office documents, representative of finished binding work.',
         partNumber: 'UB-SYS-01 · Placeholder',
         summary: 'In-house thermal binding machine for proposals, board packs and client reports.',
@@ -147,15 +147,6 @@ export const testimonials = [
     quote: 'Placeholder testimonial: Reliable managed IT and printing advice tailored to our actual monthly print volume.',
     who: 'IT Coordinator · SME Client (Placeholder)',
   },
-];
-
-export const partners = [
-  ['Xerox', 'Authorised Partner (to confirm)'],
-  ['UniBind', 'Binding Solutions'],
-  ['Microsoft', 'Workplace & Cloud (to confirm)'],
-  ['Cisco', 'Networking (to confirm)'],
-  ['Dell / EMC', 'Infrastructure (to confirm)'],
-  ['Bitdefender', 'Endpoint Security (to confirm)'],
 ];
 
 export const partnerLogos = [

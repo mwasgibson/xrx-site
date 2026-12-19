@@ -13,10 +13,7 @@ export default function CareersPage() {
         description="Ready to help change the way business are run? Join XRX Technologies' team of over 50 professionals across Kenya."
         path="/careers"
       />
-      <PageHero
-        title="Careers"
-        lead="Ready to Help Change the Way Business are Run?"
-      />
+      <PageHero title="Careers" />
       <LazySection as="div">
         <section>
           <div className="wrap prose">

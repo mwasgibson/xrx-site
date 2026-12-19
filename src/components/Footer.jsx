@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import LazySection from "./LazySection";
-import ScrollGlow from "./ScrollGlow";
+import FloatingBubbles from "./FloatingBubbles";
 import {
   EMAIL,
   OFFICE_ADDRESS,
@@ -11,7 +11,7 @@ import {
 export default function Footer() {
   return (
     <footer>
-      <ScrollGlow />
+      <FloatingBubbles seed={2.4} />
       <LazySection as="div" className="wrap">
         <div className="foot-grid">
           <div>

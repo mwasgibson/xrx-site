@@ -24,7 +24,7 @@ export const serviceMeta = {
     title: 'UniBind',
     description: 'Secure, professional document binding.',
     topic: 'Printing equipment and accessories',
-    image: '/images/products/document-binders.jpg',
+    image: '/images/products/document-binders.webp',
     imageAlt: 'Bound office documents, representative of UniBind services',
   },
   retail: {

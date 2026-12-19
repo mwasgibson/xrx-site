@@ -14,14 +14,6 @@ function reducedMotion() {
 const easeOut = (t) => 1 - (1 - t) ** 4;
 const mix = (a, b, t) => a + (b - a) * t;
 
-/* ONE driver, like the carousel. The strip's position is a single
-   offset in px, advanced by a drift loop, glided by the buttons and
-   dragged by hand — never native scrolling. The earlier version let
-   a CSS keyframe animation and the scroll container each move the
-   content: the animation's translate shifted the first group out of
-   scrollable reach, so a button's scrollTo clamped into empty space
-   and the press did nothing visible. */
-
 export default function MarqueeControls({ label, period = 74, children }) {
   const viewportRef = useRef(null);
   const offsetRef = useRef(0);
@@ -43,11 +35,6 @@ export default function MarqueeControls({ label, period = 74, children }) {
     return w;
   }
 
-  /* The callers ship two copies of the group; that is only seamless
-     while one group is wider than the viewport. On wide screens —
-     more so since .wrap lost its cap — the far end of the strip would
-     show bare background, so top up copies until the window plus one
-     loop is always covered. */
   function ensureCopies() {
     const viewport = viewportRef.current;
     const first = stripEl()?.querySelector(".marquee-group");
@@ -89,9 +76,6 @@ export default function MarqueeControls({ label, period = 74, children }) {
     return () => observer.disconnect();
   }, []);
 
-  /* One frame loop for every motion: the resting drift, the buttons'
-     glide and the drag's momentum are modes of the same offset, so
-     none of them can fight the others. */
   useEffect(() => {
     if (stillRef.current) return;
     let raf = 0;

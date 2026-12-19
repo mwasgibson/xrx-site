@@ -20,10 +20,7 @@ export default function ServiceDetailPage() {
         description={meta.description}
         path={`/services/${slug}`}
       />
-      <PageHero
-        title={meta.title}
-        lead="Practical services for your workplace."
-      />
+      <PageHero title={meta.title} />
       <LazySection>
         <div className="wrap">
           <article className="news-row service-detail-row">

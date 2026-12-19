@@ -1,10 +1,10 @@
-import { Link, useParams } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import LazySection from '../components/LazySection';
-import PageHero from '../components/PageHero';
-import Seo from '../components/Seo';
-import { productCategories } from '../data/catalog';
-import { saveTopic } from '../lib/utils';
+import { Link, useParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import LazySection from "../components/LazySection";
+import PageHero from "../components/PageHero";
+import Seo from "../components/Seo";
+import { productCategories } from "../data/catalog";
+import { saveTopic } from "../lib/utils";
 
 export default function ProductCategoryPage() {
   const { category } = useParams();
@@ -13,7 +13,10 @@ export default function ProductCategoryPage() {
   if (!data) {
     return (
       <main id="main">
-        <PageHero title="Category not found" lead="That product category is not available yet." />
+        <PageHero
+          title="Category not found"
+          lead="That product category is not available yet."
+        />
         <LazySection>
           <div className="wrap">
             <Link className="btn" to="/products">
@@ -27,8 +30,12 @@ export default function ProductCategoryPage() {
 
   return (
     <main id="main">
-      <Seo title={data.title} description={data.lead} path={`/products/${category}`} />
-      <PageHero title={data.title} lead={data.lead} />
+      <Seo
+        title={data.title}
+        description={data.lead}
+        path={`/products/${category}`}
+      />
+      <PageHero title={data.title} />
       <LazySection>
         <div className="wrap">
           <div className="news-list collection-list">
@@ -51,7 +58,9 @@ export default function ProductCategoryPage() {
                 <div className="news-copy">
                   <p className="news-category">{data.title}</p>
                   <h2>
-                    <Link to={`/products/${category}/${item.slug}`}>{item.name}</Link>
+                    <Link to={`/products/${category}/${item.slug}`}>
+                      {item.name}
+                    </Link>
                   </h2>
                   <p>{item.summary}</p>
                   <div className="news-meta">
@@ -70,7 +79,11 @@ export default function ProductCategoryPage() {
             ))}
           </div>
           <div className="cta" style={{ marginTop: 32 }}>
-            <Link className="btn" to="/contact" onClick={() => saveTopic(data.topic)}>
+            <Link
+              className="btn"
+              to="/contact"
+              onClick={() => saveTopic(data.topic)}
+            >
               Request a quote
             </Link>
           </div>

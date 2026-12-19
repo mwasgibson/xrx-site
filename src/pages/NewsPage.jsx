@@ -1,19 +1,22 @@
-import { useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import LazySection from '../components/LazySection';
-import PageHero from '../components/PageHero';
-import Seo from '../components/Seo';
-import { newsArticles } from '../data/articles';
+import { useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import LazySection from "../components/LazySection";
+import PageHero from "../components/PageHero";
+import Seo from "../components/Seo";
+import { newsArticles } from "../data/articles";
 
 const PAGE_SIZE = 3;
 
 export default function NewsPage() {
   const [searchParams] = useSearchParams();
   const pageCount = Math.max(1, Math.ceil(newsArticles.length / PAGE_SIZE));
-  const requestedPage = Number(searchParams.get('page')) || 1;
+  const requestedPage = Number(searchParams.get("page")) || 1;
   const page = Math.min(pageCount, Math.max(1, Math.floor(requestedPage)));
-  const pageArticles = newsArticles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pageArticles = newsArticles.slice(
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -26,7 +29,7 @@ export default function NewsPage() {
         description="Updates and practical guidance on print, document management and IT from XRX Technologies."
         path="/news"
       />
-      <PageHero title="News & insights" lead="Articles and practical notes for teams running office print and document systems." />
+      <PageHero title="News & insights" />
       <LazySection>
         <div className="wrap">
           <div className="news-list">
@@ -39,25 +42,43 @@ export default function NewsPage() {
                   rel="noopener noreferrer"
                   aria-label={`Read ${article.title}`}
                 >
-                  <img src={article.image} alt="" loading="lazy" decoding="async" width="480" height="420" />
+                  <img
+                    src={article.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="480"
+                    height="420"
+                  />
                 </a>
                 <div className="news-copy">
                   <p className="news-category">{article.category}</p>
                   <h2>
-                    <a href={articleUrl(article)} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={articleUrl(article)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {article.title}
                     </a>
                   </h2>
                   <p>{article.summary}</p>
                   <div className="news-meta">
                     <time dateTime={article.date}>
-                      {new Date(`${article.date}T00:00:00`).toLocaleDateString('en-KE', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                      })}
+                      {new Date(`${article.date}T00:00:00`).toLocaleDateString(
+                        "en-KE",
+                        {
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                        },
+                      )}
                     </time>
-                    <a href={articleUrl(article)} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={articleUrl(article)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       Read article <ArrowRight size={14} aria-hidden="true" />
                     </a>
                   </div>
@@ -71,9 +92,9 @@ export default function NewsPage() {
               return (
                 <Link
                   key={pageNumber}
-                  className={pageNumber === page ? 'current' : ''}
-                  to={pageNumber === 1 ? '/news' : `/news?page=${pageNumber}`}
-                  aria-current={pageNumber === page ? 'page' : undefined}
+                  className={pageNumber === page ? "current" : ""}
+                  to={pageNumber === 1 ? "/news" : `/news?page=${pageNumber}`}
+                  aria-current={pageNumber === page ? "page" : undefined}
                 >
                   {pageNumber}
                 </Link>
@@ -92,6 +113,6 @@ export default function NewsPage() {
 }
 
 function articleUrl(article) {
-  const [year, month, day] = article.date.split('-');
+  const [year, month, day] = article.date.split("-");
   return `https://www.xrxtechnologies.co.ke/${year}/${month}/${day}/${article.slug}/`;
 }

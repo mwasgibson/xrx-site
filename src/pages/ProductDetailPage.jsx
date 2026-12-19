@@ -28,7 +28,7 @@ export default function ProductDetailPage() {
   return (
     <main id="main">
       <Seo title={item.name} description={item.summary} path={`/products/${category}/${slug}`} noIndex={/sample|placeholder/i.test(`${item.name} ${item.partNumber || ''}`)} />
-      <PageHero title={item.name} lead={item.summary} />
+      <PageHero title={item.name}  />
       <LazySection>
         <div className="wrap product-detail-row news-row">
           <div className="news-image product-detail-media">

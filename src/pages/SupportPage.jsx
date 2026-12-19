@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import LazySection from "../components/LazySection";
 import PageHero from "../components/PageHero";
 import Seo from "../components/Seo";
-import { SlideToConfirm } from "../components/SlideToConfirm";
 import {
   EMAIL,
   OFFICE_ADDRESS,
@@ -103,10 +102,7 @@ export default function SupportPage() {
         description="FAQs, technical support and warranty guidance from XRX Technologies in Nairobi."
         path="/support"
       />
-      <PageHero
-        title="Customer support"
-        lead="Find answers to common questions, check warranty guidance, or submit a technical support request."
-      />
+      <PageHero title="Customer support" />
 
       <LazySection>
         <div className="wrap contact">
@@ -191,15 +187,9 @@ export default function SupportPage() {
                 Sending your support request…
               </p>
             ) : (
-              <div className="slide-submit">
-                <SlideToConfirm
-                  width={240}
-                  fullWidth
-                  actionLabel="send request"
-                  slideLabel="Slide to send"
-                  onConfirm={() => formRef.current?.requestSubmit()}
-                />
-              </div>
+              <button className="btn" type="submit">
+                Send request
+              </button>
             )}
             {status.message ? (
               <p

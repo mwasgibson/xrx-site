@@ -16,19 +16,41 @@ export default function ArticlePage() {
 
   if (!article) return <NotFoundPage />;
 
+  // a -copy export of another article points its canonical at the original
+  const original = article.canonicalOf
+    ? newsArticles.find((a) => a.slug === article.canonicalOf)
+    : null;
+  const canonicalPath = original
+    ? `/${original.date.replaceAll("-", "/")}/${original.slug}`
+    : undefined;
+
   return (
     <main id="main">
       <Seo
-        title={article.title}
+        title={article.seoTitle || article.title}
+        plainTitle
+        ogType="article"
         description={article.summary}
         path={`/${year}/${month}/${day}/${slug}`}
+        canonicalPath={canonicalPath}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "NewsArticle",
+          mainEntityOfPage: `${SITE}/${year}/${month}/${day}/${slug}/`,
           headline: article.title,
           description: article.summary,
           datePublished: article.date,
+          dateModified: article.date,
           image: `${SITE}${article.image}`,
+          author: { "@type": "Organization", name: "XRX Technologies" },
+          publisher: {
+            "@type": "Organization",
+            name: "XRX Technologies",
+            logo: {
+              "@type": "ImageObject",
+              url: `${SITE}/images/xrx-logo.png`,
+            },
+          },
         }}
       />
       <PageHero title={article.title} lead={article.category} />

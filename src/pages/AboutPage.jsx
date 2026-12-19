@@ -16,7 +16,6 @@ export default function AboutPage() {
       />
       <PageHero
         title="About XRX Technologies"
-        lead="Smart solutions and focused expertise for organisations that need reliable print, document and IT infrastructure."
       />
       <LazySection as="div">
         <section>

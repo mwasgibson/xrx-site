@@ -2,6 +2,7 @@ export const newsArticles = [
   {
     date: '2025-03-27',
     title: 'Unlock Efficiency: Why Businesses Are Moving to the Cloud?',
+    seoTitle: 'Why Businesses Are Moving to the Cloud | XRX',
     summary: 'How cloud-based printing can reduce on-premise equipment, maintenance effort and wasted resources.',
     category: 'Managed IT Services',
     image: '/images/news/unlock-efficiency-why-businesses-are-moving-to-the-cloud.webp',
@@ -10,6 +11,7 @@ export const newsArticles = [
   {
     date: '2024-02-22',
     title: 'Where to Find Original Xerox Printers in Kenya: Your Guide',
+    seoTitle: 'Where to Find Original Xerox Printers in Kenya | XRX',
     summary: 'A guide to finding original Xerox printers in Kenya and choosing the right device for your needs.',
     category: 'Xerox Multifunctional Printer',
     image: '/images/news/where-to-find-original-xerox-printers-in-kenya-your-guide.webp',
@@ -18,6 +20,7 @@ export const newsArticles = [
   {
     date: '2024-02-06',
     title: 'Unlocking Efficiency and Security: The Importance of Document Management Systems',
+    seoTitle: 'Document Management Systems: Efficiency & Security | XRX',
     summary: 'How document management systems can improve efficiency and security for business records.',
     category: 'Document management solution',
     image: '/images/news/unlocking-efficiency-and-security-the-importance-of-document-management-systems.webp',
@@ -26,6 +29,7 @@ export const newsArticles = [
   {
     date: '2024-01-24',
     title: 'Transforming Kenya’s Digital Landscape: The Synergistic Partnership of IBM and Xerox Technologies',
+    seoTitle: 'IBM and Xerox: A Digital Partnership in Kenya | XRX',
     summary: 'An overview of the IBM and Xerox partnership and its role in Kenya’s digital services landscape.',
     category: 'Managed IT Services',
     image: '/images/news/transforming-kenyas-digital-landscape-the-synergistic-partnership-of-ibm-and-xerox-technologies.webp',
@@ -34,6 +38,7 @@ export const newsArticles = [
   {
     date: '2023-12-04',
     title: 'Unveiling the Powerhouse: Exploring the Diverse Product Offerings of XRX Technologies LTD',
+    seoTitle: 'XRX Technologies: A Tour of Our Product Range',
     summary: 'A look at XRX Technologies’ products and solutions across its technology portfolio.',
     category: 'Managed IT Services',
     image: '/images/news/unveiling-the-powerhouse-exploring-the-diverse-product-offerings-of-xrx-technologies-ltd.webp',
@@ -42,6 +47,7 @@ export const newsArticles = [
   {
     date: '2023-11-28',
     title: 'Unleashing the Power of Enterprise Data Center Solutions with XRX',
+    seoTitle: 'Enterprise Data Center Solutions with XRX',
     summary: 'How enterprise data-centre solutions support robust, scalable business operations.',
     category: 'Managed IT Services',
     image: '/images/news/unleashing-the-power-of-enterprise-data-center-solutions-with-xrx.webp',
@@ -50,6 +56,7 @@ export const newsArticles = [
   {
     date: '2023-11-28',
     title: 'Navigating Growth: Transformative Network Infrastructure and Unified Communication Solutions',
+    seoTitle: 'Network Infrastructure & Unified Communications | XRX',
     summary: 'Network infrastructure and unified communications approaches for growing organisations.',
     category: 'Managed IT Services',
     image: '/images/news/navigating-growth-transformative-network-infrastructure-and-unified-communication-solutions.webp',
@@ -58,6 +65,7 @@ export const newsArticles = [
   {
     date: '2023-09-04',
     title: 'Streamline Your Workflow with XRX Technologies’ Document Management Systems',
+    seoTitle: 'Streamline Workflows with Document Management | XRX',
     summary: 'Practical ways to streamline document workflows with XRX document-management systems.',
     category: 'Document management solution',
     image: '/images/news/streamline-your-workflow-with-xrx-technologies-document-management-systems.webp',
@@ -66,6 +74,7 @@ export const newsArticles = [
   {
     date: '2023-09-04',
     title: 'Unlock Efficiency with XRX Managed Print Services for Government Institutions',
+    seoTitle: 'Managed Print Services for Government | XRX',
     summary: 'How managed print services can help government institutions manage print infrastructure.',
     category: 'Unibind Services',
     image: '/images/news/unlock-efficiency-with-xrx-managed-print-services-for-government-institutions.webp',
@@ -74,14 +83,17 @@ export const newsArticles = [
   {
     date: '2023-08-29',
     title: 'Unibind Services: Elevating Document Management with XRX Technologies',
+    seoTitle: 'Unibind Services for Document Management | XRX',
     summary: 'UniBind systems and services for efficient document binding and document management.',
     category: 'Unibind Services',
     image: '/images/news/enhancing-business-connectivity-and-collaboration-network-infrastructure-and-unified-communications-by-xrx-technologies-limited-copy.webp',
     slug: 'enhancing-business-connectivity-and-collaboration-network-infrastructure-and-unified-communications-by-xrx-technologies-limited-copy',
+    canonicalOf: 'enhancing-business-connectivity-and-collaboration-network-infrastructure-and-unified-communications-by-xrx-technologies-limited',
   },
   {
     date: '2023-08-22',
     title: 'Enhancing Business Connectivity and Collaboration: Network Infrastructure and Unified Communications by XRX Technologies Limited',
+    seoTitle: 'Network Infrastructure & Unified Comms by XRX',
     summary: 'How network infrastructure and unified communications support business collaboration.',
     category: 'Managed IT Services',
     image: '/images/news/enhancing-business-connectivity-and-collaboration-network-infrastructure-and-unified-communications-by-xrx-technologies-limited.webp',
@@ -90,6 +102,7 @@ export const newsArticles = [
   {
     date: '2023-08-07',
     title: 'Illuminating the Future: Making a Lasting Impact with Solar Energy Solutions by XRX Technologies Limited',
+    seoTitle: 'Solar Energy Solutions by XRX Technologies',
     summary: 'An overview of solar energy solutions and their potential long-term impact.',
     category: 'Managed IT Services',
     image: '/images/news/illuminating-the-future-making-a-lasting-impact-with-solar-energy-solutions-by-xrx-technologies-limited.webp',
@@ -98,6 +111,7 @@ export const newsArticles = [
   {
     date: '2023-08-03',
     title: 'Embracing the Future of Computing: The Power of Virtualization and Cloud Solutions',
+    seoTitle: 'Virtualization and Cloud Solutions | XRX',
     summary: 'How virtualization and cloud computing can help optimize IT infrastructure and operations.',
     category: 'Managed IT Services',
     image: '/images/news/embracing-the-future-of-computing-the-power-of-virtualization-and-cloud-solutions.webp',
@@ -106,6 +120,7 @@ export const newsArticles = [
   {
     date: '2023-07-25',
     title: 'Streamlining Document Management with Advanced Solutions from XRX Technologies and Acyutah',
+    seoTitle: 'Document Management from XRX and Acyutah',
     summary: 'How XRX and Acyutah solutions can help organisations manage digital documents.',
     category: 'Managed IT Services',
     image: '/images/news/streamlining-document-management-with-advanced-solutions-from-xrx-technologies-and-acyutah.webp',
@@ -114,6 +129,7 @@ export const newsArticles = [
   {
     date: '2023-07-17',
     title: 'Empowering Business Connectivity: Unleashing the Potential of Network Solutions by XRX Technologies',
+    seoTitle: 'Network Solutions for Business by XRX Technologies',
     summary: 'Network solutions to support reliable connectivity and business operations.',
     category: 'Managed IT Services',
     image: '/images/news/empowering-business-connectivity-unleashing-the-potential-of-network-solutions-by-xrx-technologies.webp',
@@ -122,6 +138,7 @@ export const newsArticles = [
   {
     date: '2023-07-05',
     title: 'Revolutionizing Business Connectivity: Unleashing the Power of Network Infrastructure and Unified Communication',
+    seoTitle: 'Revolutionizing Business Connectivity | XRX',
     summary: 'Exploring infrastructure and communications for connected businesses.',
     category: 'Managed IT Services',
     image: '/images/news/revolutionizing-business-connectivity-unleashing-the-power-of-network-infrastructure-and-unified-communication.webp',
@@ -130,22 +147,27 @@ export const newsArticles = [
   {
     date: '2023-06-30',
     title: 'Unlocking Efficiency and Quality: The Benefits of Choosing a Xerox Printer from XRX Technologies',
+    seoTitle: 'The Benefits of Choosing a Xerox Printer | XRX',
     summary: 'Reasons Xerox printers may improve reliability and print quality for workplaces.',
     category: 'Xerox Multifunctional Printer',
     image: '/images/news/revolutionizing-business-connectivity-unleashing-the-power-of-network-infrastructure-and-unified-communication-copy.webp',
     slug: 'revolutionizing-business-connectivity-unleashing-the-power-of-network-infrastructure-and-unified-communication-copy',
+    canonicalOf: 'revolutionizing-business-connectivity-unleashing-the-power-of-network-infrastructure-and-unified-communication',
   },
   {
     date: '2023-06-15',
     title: 'Unleashing the Power of Data: Introducing IBM Power Server',
+    seoTitle: 'Introducing the IBM Power Server | XRX',
     summary: 'Introducing IBM Power Server for data-intensive business applications.',
     category: 'Managed IT Services',
     image: '/images/news/revolutionizing-business-connectivity-unleashing-the-power-of-network-infrastructure-and-unified-communication-copy-2.webp',
     slug: 'revolutionizing-business-connectivity-unleashing-the-power-of-network-infrastructure-and-unified-communication-copy-2',
+    canonicalOf: 'revolutionizing-business-connectivity-unleashing-the-power-of-network-infrastructure-and-unified-communication',
   },
   {
     date: '2023-06-13',
     title: 'Embrace Energy Independence with Off-Grid Solar Power Solutions',
+    seoTitle: 'Off-Grid Solar Power Solutions | XRX',
     summary: 'An overview of off-grid solar power solutions and energy independence.',
     category: 'Solar Energy',
     image: '/images/news/embrace-energy-independence-with-off-grid-solar-power-solutions.webp',
@@ -154,6 +176,7 @@ export const newsArticles = [
   {
     date: '2023-06-06',
     title: 'Empowering Businesses with Cutting-Edge Solutions: Explore the Services and Achievements of XRX Technologies',
+    seoTitle: 'XRX Technologies Services and Achievements',
     summary: 'A look at XRX services and business technology solutions.',
     category: 'Managed IT Services',
     image: '/images/news/empowering-businesses-with-cutting-edge-solutions-explore-the-services-and-achievements-of-xrx-technologies.webp',
@@ -162,6 +185,7 @@ export const newsArticles = [
   {
     date: '2023-05-30',
     title: 'Streamline Your Workflow with XRX Technologies’ Cutting-Edge Document Scanning and Indexing Software',
+    seoTitle: 'Document Scanning and Indexing Software | XRX',
     summary: 'Ways scanning and indexing software can streamline document handling.',
     category: 'Uncategorized',
     image: '/images/news/streamline-your-workflow-with-xrx-technologies-cutting-edge-document-scanning-and-indexing-software.webp',
@@ -170,6 +194,7 @@ export const newsArticles = [
   {
     date: '2023-05-25',
     title: 'Enhancing Your Printing Experience: XRX Technologies’ Technical Support Services for Xerox Printers',
+    seoTitle: 'Technical Support Services for Xerox Printers | XRX',
     summary: 'XRX technical support services for Xerox printer uptime and efficient operations.',
     category: 'Uncategorized',
     image: '/images/news/enhancing-your-printing-experience-xrx-technologies-technical-support-services-for-xerox-printers.webp',
@@ -178,6 +203,7 @@ export const newsArticles = [
   {
     date: '2023-05-09',
     title: 'Empowering Your Business with XRX Technologies’ Enterprise Data Centre Solutions',
+    seoTitle: 'Enterprise Data Centre Solutions | XRX',
     summary: 'Enterprise data-centre solutions for data storage, management and security.',
     category: 'Uncategorized',
     image: '/images/news/empowering-your-business-with-xrx-technologies-enterprise-data-centre-solutions.webp',
@@ -186,6 +212,7 @@ export const newsArticles = [
   {
     date: '2023-05-09',
     title: 'Unibind Services: Elevating Document Binding to New Heights',
+    seoTitle: 'Unibind: Elevating Document Binding | XRX',
     summary: 'UniBind document-binding services for efficient, professional document finishing.',
     category: 'Uncategorized',
     image: '/images/news/unibind-services-elevating-document-binding-to-new-heights.webp',
@@ -194,6 +221,7 @@ export const newsArticles = [
   {
     date: '2023-04-20',
     title: 'Xerox Printers: The Ultimate Solution for Your Printing Needs',
+    seoTitle: 'Xerox Printers: The Ultimate Printing Solution',
     summary: 'An overview of Xerox printers and features for a range of printing needs.',
     category: 'Uncategorized',
     image: '/images/news/xerox-printers-the-ultimate-solution-for-your-printing-needs.webp',
@@ -202,6 +230,7 @@ export const newsArticles = [
   {
     date: '2023-04-20',
     title: '5 Reasons Why a Xerox Printer is a Smart Investment for Your Business',
+    seoTitle: '5 Reasons a Xerox Printer Is a Smart Investment | XRX',
     summary: 'Business case considerations when investing in Xerox printers.',
     category: 'Uncategorized',
     image: '/images/news/5-reasons-why-a-xerox-printer-is-a-smart-investment-for-your-business.webp',
@@ -210,6 +239,7 @@ export const newsArticles = [
   {
     date: '2023-04-18',
     title: '5 Reasons Why Investing in XRX Technologies’ IT Solutions Can Benefit Your Business',
+    seoTitle: '5 Reasons to Invest in XRX IT Solutions',
     summary: 'How XRX IT solutions may support business reliability and competitiveness.',
     category: 'Uncategorized',
     image: '/images/news/5-reasons-why-investing-in-xrx-technologies-it-solutions-can-benefit-your-business.webp',
@@ -218,6 +248,7 @@ export const newsArticles = [
   {
     date: '2023-04-17',
     title: 'Streamlining Your Document Management: The Importance of Document Management Services and Why Xerox Technologies is the Right Choice',
+    seoTitle: 'Why Document Management Services Matter | XRX',
     summary: 'The role of document-management services in a more efficient business.',
     category: 'Design',
     image: '/images/news/streamlining-your-document-management-the-importance-of-document-management-services-and-why-xerox-technologies-is-the-right-choice.webp',
@@ -226,6 +257,7 @@ export const newsArticles = [
   {
     date: '2023-04-04',
     title: 'Investing in a Xerox Printer from XRX Technologies in Kenya',
+    seoTitle: 'Investing in a Xerox Printer in Kenya | XRX',
     summary: 'Benefits of investing in Xerox multifunctional printers in Kenya.',
     category: 'Uncategorized',
     image: '/images/news/xerox-multifunctional-printer.webp',
