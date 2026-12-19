@@ -4,4 +4,4 @@ dist/
 .env
 dist-server/
 .DS_Store
-fonts/
+public/fonts
