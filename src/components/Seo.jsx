@@ -3,6 +3,7 @@ import { useEffect } from "react";
 const SITE = "XRX Technologies";
 const ORIGIN = "https://www.xrxtechnologies.co.ke";
 const DEFAULT_IMAGE = `${ORIGIN}/images/xrx-logo.png`;
+const DEFAULT_IMAGE_ALT = "XRX Technologies logo";
 const DEFAULT_DESCRIPTION =
   "Xerox printers, genuine toners, document management, E-Signature and IT support from Westlands, Nairobi.";
 
@@ -37,6 +38,7 @@ export default function Seo({
       noIndex,
       jsonLd,
       image: DEFAULT_IMAGE,
+      imageAlt: DEFAULT_IMAGE_ALT,
       ogType,
     };
   }
@@ -61,7 +63,11 @@ export default function Seo({
     setMeta("property", "og:site_name", SITE);
     setMeta("property", "og:locale", "en_KE");
     setMeta("property", "og:image", DEFAULT_IMAGE);
-    setMeta("name", "twitter:card", "summary");
+    setMeta("property", "og:image:width", "424");
+    setMeta("property", "og:image:height", "236");
+    setMeta("property", "og:image:alt", DEFAULT_IMAGE_ALT);
+    setMeta("name", "twitter:image", DEFAULT_IMAGE);
+    setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "robots", noIndex ? "noindex,nofollow" : "index,follow");
 
     if (url) {

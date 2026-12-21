@@ -4,12 +4,15 @@ import LazySection from "../components/LazySection";
 import PageHero from "../components/PageHero";
 import Seo from "../components/Seo";
 import NotFoundPage from "./NotFoundPage";
-import { newsArticles } from "../data/articles";
+import { useContent } from '../context/ContentProvider';
+import { useCopy } from "../lib/copy";
 
 const SITE = "https://www.xrxtechnologies.co.ke";
 
 export default function ArticlePage() {
+  const { newsArticles } = useContent();
   const { year, month, day, slug } = useParams();
+  const t = useCopy();
   const article = newsArticles.find(
     (a) => a.slug === slug && a.date === `${year}-${month}-${day}`,
   );
@@ -77,7 +80,8 @@ export default function ArticlePage() {
                   )}
                 </time>
                 <Link to="/news">
-                  Back to news <ArrowLeft size={14} aria-hidden="true" />
+                  {t('copy.article.back_to_news', 'Back to news')}{" "}
+                  <ArrowLeft size={14} aria-hidden="true" />
                 </Link>
               </div>
             </div>

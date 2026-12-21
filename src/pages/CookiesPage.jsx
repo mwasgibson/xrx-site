@@ -1,26 +1,39 @@
 import LazySection from '../components/LazySection';
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
+import CmsBody, { useCmsHero } from '../components/CmsContent';
+import { useCopy } from '../lib/copy';
 
 export default function CookiesPage({ consent, onUpdateConsent }) {
+  const t = useCopy();
+  const { title, lead } = useCmsHero(
+    'cookies',
+    'Cookie Policy',
+    'We use limited storage to remember cookie preference and improve the site experience.',
+  );
   return (
     <main id="main">
-      <Seo title="Cookie Policy" description="How cookies and similar storage are used on the XRX Technologies website." path="/cookies" />
-      <PageHero title="Cookie Policy" lead="We use limited storage to remember cookie preference and improve the site experience." />
+      <Seo title={title} description={lead} path="/cookies" />
+      <PageHero title={title} lead={lead} />
       <LazySection>
         <div className="wrap" style={{ maxWidth: 760 }}>
+          <CmsBody
+            slug="cookies"
+            fallback={
+              <p className="sub">
+                Essential storage remembers whether you accepted or declined non-essential cookies. Analytics or marketing cookies are only used if you opt in and they are later configured.
+              </p>
+            }
+          />
           <p className="sub">
-            Essential storage remembers whether you accepted or declined non-essential cookies. Analytics or marketing cookies are only used if you opt in and they are later configured.
-          </p>
-          <p className="sub">
-            Current preference: <strong>{consent || 'not set'}</strong>
+            {t('copy.cookies.current_preference_label', 'Current preference: ')}<strong>{consent || t('copy.cookies.preference_not_set', 'not set')}</strong>
           </p>
           <div className="cta">
             <button type="button" className="btn" onClick={() => onUpdateConsent?.('accepted')}>
-              Accept
+              {t('copy.cookies.cta_accept', 'Accept')}
             </button>
             <button type="button" className="btn ghost" onClick={() => onUpdateConsent?.('declined')}>
-              Decline non-essential
+              {t('copy.cookies.cta_decline', 'Decline non-essential')}
             </button>
           </div>
         </div>

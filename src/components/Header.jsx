@@ -1,37 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { productCategories } from "../data/catalog";
+import { useContent } from '../context/ContentProvider';
+import { useCopy } from '../lib/copy';
 import ScrollGlow from "./ScrollGlow";
 
-const nav = [
-  { label: "Home", to: "/" },
-  {
-    label: "Products",
-    to: "/products",
-    children: Object.entries(productCategories).map(([slug, category]) => [
-      category.title,
-      `/products/${slug}`,
-    ]),
-  },
-  {
-    label: "Services",
-    to: "/services",
-    children: [
-      ["E-Signature", "/services/e-signature"],
-      ["Xerox DocuShare Go", "/services/docushare-go"],
-      ["IT support & managed IT", "/services/it-support"],
-      ["Document management", "/services/document-management"],
-      ["UniBind", "/services/unibind"],
-      ["Retail & Business Centre", "/services/retail"],
-    ],
-  },
-  { label: "About", to: "/about" },
-  { label: "Careers", to: "/careers" },
-  { label: "Support", to: "/support" },
-  { label: "News", to: "/news" },
-  { label: "Contact", to: "/contact" },
-];
+function buildNav(productCategories, serviceMeta, t) {
+  const productChildren = Object.entries(productCategories || {}).map(([slug, category]) => [
+    category.title,
+    `/products/${slug}`,
+  ]);
+  const serviceChildren = Object.keys(serviceMeta || {}).length
+    ? Object.entries(serviceMeta).map(([slug, meta]) => [meta.title, `/services/${slug}`])
+    : [
+        [t("copy.header.service_e_signature", "E-Signature"), "/services/e-signature"],
+        [t("copy.header.service_docushare_go", "Xerox DocuShare Go"), "/services/docushare-go"],
+        [t("copy.header.service_it_support", "IT support & managed IT"), "/services/it-support"],
+        [t("copy.header.service_document_management", "Document management"), "/services/document-management"],
+        [t("copy.header.service_unibind", "UniBind"), "/services/unibind"],
+        [t("copy.header.service_retail", "Retail & Business Centre"), "/services/retail"],
+      ];
+  return [
+    { label: t("copy.header.nav_home", "Home"), to: "/" },
+    { label: t("copy.header.nav_products", "Products"), to: "/products", children: productChildren },
+    { label: t("copy.header.nav_services", "Services"), to: "/services", children: serviceChildren },
+    { label: t("copy.header.nav_about", "About"), to: "/about" },
+    { label: t("copy.header.nav_careers", "Careers"), to: "/careers" },
+    { label: t("copy.header.nav_support", "Support"), to: "/support" },
+    { label: t("copy.header.nav_news", "News"), to: "/news" },
+    { label: t("copy.header.nav_contact", "Contact"), to: "/contact" },
+  ];
+}
 
 function Logo() {
   return (
@@ -47,6 +46,9 @@ function Logo() {
 }
 
 export default function Header() {
+  const { productCategories, serviceMeta } = useContent();
+  const t = useCopy();
+  const nav = buildNav(productCategories, serviceMeta, t);
   const { pathname } = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -185,7 +187,7 @@ export default function Header() {
                         setMobileMenuOpen(false);
                       }}
                     >
-                      All {label.toLowerCase()}
+                      {t("copy.header.all_prefix", "All")} {label.toLowerCase()}
                     </Link>
                     {children.map(([childLabel, childTo]) => (
                       <Link

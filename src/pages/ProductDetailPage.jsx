@@ -2,22 +2,31 @@ import { Link, useParams } from 'react-router-dom';
 import LazySection from '../components/LazySection';
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
-import { productCategories } from '../data/catalog';
+import { useContent } from '../context/ContentProvider';
+import { useCopy } from '../lib/copy';
 import { saveTopic } from '../lib/utils';
 
 export default function ProductDetailPage() {
+  const { productCategories } = useContent();
   const { category, slug } = useParams();
+  const t = useCopy();
   const cat = productCategories[category];
   const item = cat?.items?.find((p) => p.slug === slug);
 
   if (!item) {
     return (
       <main id="main">
-        <PageHero title="Product not found" lead="This product entry is not available." />
+        <PageHero
+          title={t('copy.product_detail.not_found_title', 'Product not found')}
+          lead={t(
+            'copy.product_detail.not_found_lead',
+            'This product entry is not available.',
+          )}
+        />
         <LazySection>
           <div className="wrap">
             <Link className="btn" to="/products">
-              Back to products
+              {t('copy.product_detail.back_to_products', 'Back to products')}
             </Link>
           </div>
         </LazySection>
@@ -44,7 +53,7 @@ export default function ProductDetailPage() {
           </div>
           <div className="news-copy">
             <p className="news-category">{item.partNumber}</p>
-            <h2>Specifications</h2>
+            <h2>{t('copy.product_detail.specifications_heading', 'Specifications')}</h2>
             <ul className="facts">
               {(item.specs || []).map(([label, value]) => (
                 <li key={label}>
@@ -55,10 +64,10 @@ export default function ProductDetailPage() {
             </ul>
             <div className="cta product-detail-actions">
               <Link className="btn" to="/contact" onClick={() => saveTopic(cat.topic)}>
-                Request a quote
+                {t('copy.product_detail.request_a_quote', 'Request a quote')}
               </Link>
               <Link className="btn ghost" to={`/products/${category}`}>
-                Back to category
+                {t('copy.product_detail.back_to_category', 'Back to category')}
               </Link>
             </div>
           </div>

@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 import LazySection from "./LazySection";
 import FloatingBubbles from "./FloatingBubbles";
-import {
-  EMAIL,
-  OFFICE_ADDRESS,
-  PHONE_MOBILE,
-  PHONE_PRIMARY,
-} from "../lib/utils";
+import { useContent } from '../context/ContentProvider';
+import { useCopy } from '../lib/copy';
+import { getContact } from '../lib/liveContent';
 
 export default function Footer() {
+  useContent();
+  const t = useCopy();
+  const { OFFICE_ADDRESS, PHONE_PRIMARY, PHONE_MOBILE, EMAIL } = getContact();
   return (
     <footer>
       <FloatingBubbles seed={2.4} />
@@ -25,42 +25,44 @@ export default function Footer() {
                 height="58"
               />
             </div>
-            <p>Smart Solutions. Focused Expertise.</p>
+            <p>{t("copy.footer.tagline", "Smart Solutions. Focused Expertise.")}</p>
             <p style={{ marginTop: 10 }}>
-              Xerox printers, genuine supplies, document solutions and IT
-              support from Westlands, Nairobi.
+              {t(
+                "copy.footer.intro",
+                "Xerox printers, genuine supplies, document solutions and IT support from Westlands, Nairobi.",
+              )}
             </p>
           </div>
           <div>
-            <h4>Quick links</h4>
-            <Link to="/">Home</Link>
-            <Link to="/about">About XRX</Link>
-            <Link to="/careers">Careers</Link>
-            <Link to="/support">Support</Link>
-            <Link to="/news">News &amp; insights</Link>
-            <Link to="/contact">Contact</Link>
+            <h4>{t("copy.footer.quick_links_heading", "Quick links")}</h4>
+            <Link to="/">{t("copy.footer.link_home", "Home")}</Link>
+            <Link to="/about">{t("copy.footer.link_about", "About XRX")}</Link>
+            <Link to="/careers">{t("copy.footer.link_careers", "Careers")}</Link>
+            <Link to="/support">{t("copy.footer.link_support", "Support")}</Link>
+            <Link to="/news">{t("copy.footer.link_news", "News & insights")}</Link>
+            <Link to="/contact">{t("copy.footer.link_contact", "Contact")}</Link>
           </div>
           <div>
-            <h4>Products</h4>
-            <Link to="/products/printers">Printers &amp; MFPs</Link>
-            <Link to="/products/toners">Genuine toners</Link>
-            <Link to="/products/equipment">Equipment &amp; accessories</Link>
-            <Link to="/contact">Request a quote</Link>
+            <h4>{t("copy.footer.products_heading", "Products")}</h4>
+            <Link to="/products/printers">{t("copy.footer.link_printers", "Printers & MFPs")}</Link>
+            <Link to="/products/toners">{t("copy.footer.link_toners", "Genuine toners")}</Link>
+            <Link to="/products/equipment">{t("copy.footer.link_equipment", "Equipment & accessories")}</Link>
+            <Link to="/contact">{t("copy.footer.link_quote", "Request a quote")}</Link>
           </div>
           <div>
-            <h4>Services</h4>
-            <Link to="/services/e-signature">E-Signature</Link>
-            <Link to="/services/docushare-go">DocuShare Go</Link>
-            <Link to="/services/it-support">IT support</Link>
-            <Link to="/services/unibind">UniBind</Link>
-            <Link to="/services/retail">Retail services</Link>
+            <h4>{t("copy.footer.services_heading", "Services")}</h4>
+            <Link to="/services/e-signature">{t("copy.footer.link_e_signature", "E-Signature")}</Link>
+            <Link to="/services/docushare-go">{t("copy.footer.link_docushare_go", "DocuShare Go")}</Link>
+            <Link to="/services/it-support">{t("copy.footer.link_it_support", "IT support")}</Link>
+            <Link to="/services/unibind">{t("copy.footer.link_unibind", "UniBind")}</Link>
+            <Link to="/services/retail">{t("copy.footer.link_retail", "Retail services")}</Link>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h4>{t("copy.footer.contact_heading", "Contact")}</h4>
             <p>
               {OFFICE_ADDRESS.split(", ").slice(0, 2).join(", ")}
               <br />
-              Westlands, Nairobi
+              {t("copy.footer.contact_city", "Westlands, Nairobi")}
             </p>
             <a href={`tel:${PHONE_PRIMARY.replace(/\s/g, "")}`}>
               {PHONE_PRIMARY}
@@ -139,11 +141,11 @@ export default function Footer() {
           </div>
         </div>
         <div className="foot-bottom">
-          <span>© 2026 XRX Technologies Limited. All rights reserved.</span>
+          <span>{t("copy.footer.copyright", "© 2026 XRX Technologies Limited. All rights reserved.")}</span>
           <span className="foot-legal">
-            <Link to="/privacy">Privacy Policy</Link>
-            <Link to="/terms">Terms &amp; Conditions</Link>
-            <Link to="/cookies">Cookie Policy</Link>
+            <Link to="/privacy">{t("copy.footer.link_privacy", "Privacy Policy")}</Link>
+            <Link to="/terms">{t("copy.footer.link_terms", "Terms & Conditions")}</Link>
+            <Link to="/cookies">{t("copy.footer.link_cookies", "Cookie Policy")}</Link>
           </span>
         </div>
       </LazySection>

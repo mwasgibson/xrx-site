@@ -1,8 +1,10 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import Seo from "../components/Seo";
 import { EMAIL, PHONE_PRIMARY, whatsappUrl } from "../lib/utils";
+import { useCopy } from "../lib/copy";
 
 export default function NotFoundPage() {
+  const t = useCopy();
   return (
     <main id="main">
       <Seo
@@ -16,14 +18,18 @@ export default function NotFoundPage() {
             <p className="nf-code" aria-hidden="true">
               4<span className="nf-code-zero">0</span>4
             </p>
-            <h1 className="nf-code-title">Page not found</h1>
+            <h1 className="nf-code-title">
+              {t('copy.not_found.heading', 'Page not found')}
+            </h1>
           </div>
 
           <div className="nf-help">
-            <h2>Still stuck?</h2>
+            <h2>{t('copy.not_found.still_stuck_heading', 'Still stuck?')}</h2>
             <p>
-              Tell us what you were looking for and we will send you the right
-              link — or the right quote.
+              {t(
+                'copy.not_found.still_stuck_text',
+                'Tell us what you were looking for and we will send you the right link — or the right quote.',
+              )}
             </p>
             <div className="nf-help-links">
               <a href={`tel:${PHONE_PRIMARY.replace(/\s/g, "")}`}>
@@ -33,7 +39,8 @@ export default function NotFoundPage() {
                 <Mail size={16} aria-hidden="true" /> {EMAIL}
               </a>
               <a href={whatsappUrl()} target="_blank" rel="noreferrer">
-                <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+                <MessageCircle size={16} aria-hidden="true" />{" "}
+                {t('copy.not_found.whatsapp_label', 'WhatsApp')}
               </a>
             </div>
           </div>

@@ -4,11 +4,20 @@ import { ArrowRight } from "lucide-react";
 import LazySection from "../components/LazySection";
 import PageHero from "../components/PageHero";
 import Seo from "../components/Seo";
-import { newsArticles } from "../data/articles";
+import { useContent } from '../context/ContentProvider';
+import { useCmsHero } from "../components/CmsContent";
+import { useCopy } from "../lib/copy";
 
 const PAGE_SIZE = 3;
 
 export default function NewsPage() {
+  const { newsArticles } = useContent();
+  const t = useCopy();
+  const hero = useCmsHero(
+    "news",
+    "News & Insights",
+    "Updates and practical guidance on print, document management and IT from XRX Technologies.",
+  );
   const [searchParams] = useSearchParams();
   const pageCount = Math.max(1, Math.ceil(newsArticles.length / PAGE_SIZE));
   const requestedPage = Number(searchParams.get("page")) || 1;
@@ -25,11 +34,11 @@ export default function NewsPage() {
   return (
     <main id="main">
       <Seo
-        title="News & Insights"
-        description="Updates and practical guidance on print, document management and IT from XRX Technologies."
+        title={hero.title}
+        description={hero.lead}
         path="/news"
       />
-      <PageHero title="News & insights" />
+      <PageHero title={hero.title} lead={hero.lead} />
       <LazySection>
         <div className="wrap">
           <div className="news-list">
@@ -79,7 +88,8 @@ export default function NewsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Read article <ArrowRight size={14} aria-hidden="true" />
+                      {t("copy.news.read_article", "Read article")}{" "}
+                      <ArrowRight size={14} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -102,7 +112,8 @@ export default function NewsPage() {
             })}
             {page < pageCount ? (
               <Link className="next" to={`/news?page=${page + 1}`}>
-                Next <ArrowRight size={14} aria-hidden="true" />
+                {t("copy.news.next", "Next")}{" "}
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
             ) : null}
           </nav>

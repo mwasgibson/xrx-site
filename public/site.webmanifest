@@ -1,0 +1,17 @@
+{
+  "name": "XRX Technologies",
+  "short_name": "XRX",
+  "description": "Smart Solutions. Focused Expertise.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f47b20",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -28,8 +28,12 @@ function headBlock(h) {
     `<meta property="og:site_name" content="XRX Technologies" />`,
     `<meta property="og:locale" content="en_KE" />`,
     `<meta property="og:image" content="${esc(h.image)}" />`,
+    `<meta property="og:image:width" content="424" />`,
+    `<meta property="og:image:height" content="236" />`,
+    `<meta property="og:image:alt" content="${esc(h.imageAlt || "XRX Technologies logo")}" />`,
     h.url && `<meta property="og:url" content="${esc(h.url)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:image" content="${esc(h.image)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     h.jsonLd &&
       `<script type="application/ld+json" data-xrx-jsonld>${JSON.stringify(h.jsonLd).replace(/</g, "\\u003c")}</script>`,
   ].filter(Boolean);

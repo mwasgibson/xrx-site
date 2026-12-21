@@ -1,11 +1,14 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
+import { ContentProvider } from './context/ContentProvider';
 
 const container = document.getElementById('root');
 const app = (
   <BrowserRouter>
-    <App />
+    <ContentProvider>
+      <App />
+    </ContentProvider>
   </BrowserRouter>
 );
 

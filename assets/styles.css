@@ -636,6 +636,23 @@ h3 {
   margin-bottom: 38px;
   line-height: 1.7;
 }
+.cms-body p {
+  color: var(--mute);
+  max-width: 40em;
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+.cms-body ul,
+.cms-body ol {
+  color: var(--mute);
+  max-width: 40em;
+  margin: 0 0 18px 1.25em;
+  line-height: 1.7;
+}
+.cms-body h2,
+.cms-body h3 {
+  margin-top: 28px;
+}
 .grid {
   display: grid;
   gap: 20px;

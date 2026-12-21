@@ -1,43 +1,54 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MessageCircle, RotateCcw, X } from "lucide-react";
 import { EMAIL } from "../lib/utils";
+import { useCopy } from "../lib/copy";
 
 const REPLIES = [
   {
     test: /(quote|price|cost)/i,
-    answer:
+    key: "copy.chat_widget.reply_quote",
+    fallback:
       "Use the contact form and include the device or service you need. We respond with a formal quote — this site does not list live prices.",
   },
   {
     test: /(toner|drum|supply|supplies)/i,
-    answer:
+    key: "copy.chat_widget.reply_toner",
+    fallback:
       "We supply genuine Xerox toner and drums. Share your machine model on the contact or support form and we will confirm the correct part.",
   },
   {
     test: /(support|error|fault|broken|repair)/i,
-    answer:
+    key: "copy.chat_widget.reply_support",
+    fallback:
       "Open the Support page and submit a technical request with model, serial (if known) and a short description of the issue.",
   },
   {
     test: /(hours|open|location|address|where)/i,
-    answer:
+    key: "copy.chat_widget.reply_location",
+    fallback:
       "We are at Centenary House, Westlands, Nairobi. Business hours are Mon–Fri, 8:00 AM – 5:00 PM EAT.",
   },
 ];
 
-const INITIAL_LOG = [
-  {
-    role: "bot",
-    text: "Hi — ask about quotes, toners, support or our Westlands office. For live help use WhatsApp.",
-  },
-];
+const INITIAL_TEXT =
+  "Hi — ask about quotes, toners, support or our Westlands office. For live help use WhatsApp.";
+
+function makeInitialLog(t) {
+  return [
+    {
+      role: "bot",
+      text: t("copy.chat_widget.initial_message", INITIAL_TEXT),
+    },
+  ];
+}
 
 export default function ChatWidget() {
+  const t = useCopy();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [footerVisible, setFooterVisible] = useState(false);
   const [showQuick, setShowQuick] = useState(true);
-  const [log, setLog] = useState(INITIAL_LOG);
+  const [log, setLog] = useState(() => makeInitialLog(t));
   const logRef = useRef(null);
 
   useEffect(() => {
@@ -62,18 +73,21 @@ export default function ChatWidget() {
 
   const quick = useMemo(
     () => [
-      "How do I get a quote?",
-      "Do you stock genuine toner?",
-      "Where is your office?",
+      t("copy.chat_widget.quick_quote", "How do I get a quote?"),
+      t("copy.chat_widget.quick_toner", "Do you stock genuine toner?"),
+      t("copy.chat_widget.quick_location", "Where is your office?"),
     ],
-    [],
+    [t],
   );
 
   function respond(text) {
     const match = REPLIES.find((r) => r.test.test(text));
-    const answer =
-      match?.answer ||
-      `I can help with common questions. For anything specific, email ${EMAIL} or WhatsApp us.`;
+    const answer = match
+      ? t(match.key, match.fallback)
+      : `${t(
+          "copy.chat_widget.reply_fallback_prefix",
+          "I can help with common questions. For anything specific, email ",
+        )}${EMAIL}${t("copy.chat_widget.reply_fallback_suffix", " or WhatsApp us.")}`;
     setLog((prev) => [
       ...prev,
       { role: "user", text },
@@ -82,7 +96,7 @@ export default function ChatWidget() {
   }
 
   function resetChat() {
-    setLog(INITIAL_LOG);
+    setLog(makeInitialLog(t));
     setShowQuick(true);
     setInput("");
   }
@@ -121,7 +135,7 @@ export default function ChatWidget() {
               borderBottom: "1px solid #2a2a2a",
             }}
           >
-            <strong style={{ fontSize: 14 }}>XRX assistant</strong>
+            <strong style={{ fontSize: 14 }}>{t("copy.chat_widget.title", "XRX assistant")}</strong>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               {log.length > 1 && (
                 <button
@@ -142,7 +156,7 @@ export default function ChatWidget() {
                   }}
                 >
                   <RotateCcw size={12} aria-hidden="true" />
-                  <span>New chat</span>
+                  <span>{t("copy.chat_widget.new_chat", "New chat")}</span>
                 </button>
               )}
               <button
@@ -229,9 +243,10 @@ export default function ChatWidget() {
             }}
           >
             <input
+              aria-label="Ask XRX support a question"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a question"
+              placeholder={t("copy.chat_widget.input_placeholder", "Ask a question")}
               style={{
                 flex: 1,
                 minHeight: 40,
@@ -247,7 +262,7 @@ export default function ChatWidget() {
               type="submit"
               style={{ minHeight: 40, padding: "0 12px" }}
             >
-              Send
+              {t("copy.chat_widget.send", "Send")}
             </button>
           </form>
         </div>
@@ -262,7 +277,7 @@ export default function ChatWidget() {
             boxShadow: "0 10px 28px rgba(0,0,0,.25)",
           }}
         >
-          <MessageCircle size={18} /> Chat
+          <MessageCircle size={18} /> {t("copy.chat_widget.open_button", "Chat")}
         </button>
       )}
     </div>

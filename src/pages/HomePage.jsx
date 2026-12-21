@@ -5,7 +5,9 @@ import LazySection from "../components/LazySection";
 import { localBusinessLd } from "../lib/seo";
 import Seo from "../components/Seo";
 import { saveTopic, whatsappUrl } from "../lib/utils";
-import { testimonials } from "../data/catalog";
+import { useContent } from '../context/ContentProvider';
+import { useCmsHero } from "../components/CmsContent";
+import { useCopy } from "../lib/copy";
 import PartnerMarquee from "../components/PartnerMarquee";
 import MarqueeControls from "../components/MarqueeControls";
 import FloatingBubbles from "../components/FloatingBubbles";
@@ -25,11 +27,18 @@ function HeroImage() {
 }
 
 export default function HomePage() {
+  const { testimonials } = useContent();
+  const t = useCopy();
+  const hero = useCmsHero(
+    "home",
+    "Xerox Printers & IT Support in Nairobi | XRX Technologies",
+    "XRX Technologies supplies Xerox printers, genuine toners, document solutions and IT support from Westlands, Nairobi.",
+  );
   return (
     <main id="main">
       <Seo
-        title="Xerox Printers & IT Support in Nairobi | XRX Technologies"
-        description="XRX Technologies supplies Xerox printers, genuine toners, document solutions and IT support from Westlands, Nairobi."
+        title={hero.title}
+        description={hero.lead}
         path="/"
         jsonLd={localBusinessLd}
       />
@@ -39,7 +48,8 @@ export default function HomePage() {
         <div className="wrap hero-layout">
           <div className="hero-copy">
             <h1>
-              Smart office solutions. <em>Focused expertise.</em>
+              {t("copy.home.hero_title", "Smart office solutions.")}{" "}
+              <em>{t("copy.home.hero_title_accent", "Focused expertise.")}</em>
             </h1>
             <br />
             <div className="cta">
@@ -48,7 +58,7 @@ export default function HomePage() {
                 to="/contact"
                 onClick={() => saveTopic("Request a quote")}
               >
-                Request a quote
+                {t("copy.home.hero_request_quote_btn", "Request a quote")}
               </Link>
               <a
                 className="btn ghost"
@@ -56,7 +66,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp us
+                {t("copy.home.hero_whatsapp_btn", "WhatsApp us")}
               </a>
             </div>
           </div>
@@ -67,10 +77,12 @@ export default function HomePage() {
       <LazySection as="div">
         <section className="pre-band-fade">
           <div className="wrap">
-            <h2>Products & services</h2>
+            <h2>{t("copy.home.products_heading", "Products & services")}</h2>
             <p className="sub">
-              From office printers and genuine Xerox toner to document workflows
-              and managed IT — one partner for the full stack.
+              {t(
+                "copy.home.products_sub",
+                "From office printers and genuine Xerox toner to document workflows and managed IT — one partner for the full stack.",
+              )}
             </p>
             <div className="home-carousel">
               <Carousel responsive label="Featured XRX products and services" />
@@ -82,17 +94,20 @@ export default function HomePage() {
       <LazySection as="div">
         <section className="band band-blend">
           <div className="wrap">
-            <h2>Local presence. Vendor depth.</h2>
+            <h2>{t("copy.home.local_heading", "Local presence. Vendor depth.")}</h2>
             <p className="lead">
-              Based in Westlands with direct access to Xerox channels and a
-              practical approach to quotes, installs and ongoing support.
+              {t(
+                "copy.home.local_lead",
+                "Based in Westlands with direct access to Xerox channels and a practical approach to quotes, installs and ongoing support.",
+              )}
             </p>
             <div className="cta" style={{ marginTop: 28 }}>
               <Link className="btn" to="/about">
-                About XRX <ArrowRight size={18} />
+                {t("copy.home.local_about_btn", "About XRX")}{" "}
+                <ArrowRight size={18} />
               </Link>
               <Link className="btn ghost" to="/support">
-                Customer support
+                {t("copy.home.local_support_btn", "Customer support")}
               </Link>
             </div>
           </div>
@@ -102,10 +117,12 @@ export default function HomePage() {
       <LazySection as="div">
         <section className="post-band-fade">
           <div className="wrap">
-            <h2>Technology we work with</h2>
+            <h2>{t("copy.home.tech_heading", "Technology we work with")}</h2>
             <p className="sub">
-              Representative partner marks — final logo set pending
-              confirmation.
+              {t(
+                "copy.home.tech_sub",
+                "Representative partner marks — final logo set pending confirmation.",
+              )}
             </p>
             <PartnerMarquee />
           </div>
@@ -115,9 +132,12 @@ export default function HomePage() {
       <LazySection as="div">
         <section>
           <div className="wrap">
-            <h2>Testimonials</h2>
+            <h2>{t("copy.home.testimonials_heading", "Testimonials")}</h2>
             <p className="sub">
-              Placeholder quotes until XRX supplies approved client feedback.
+              {t(
+                "copy.home.testimonials_sub",
+                "Placeholder quotes until XRX supplies approved client feedback.",
+              )}
             </p>
             <MarqueeControls label="Client testimonials" period={92}>
               <div className="marquee testimonial-marquee">
@@ -150,10 +170,17 @@ export default function HomePage() {
         <section className="band quote-cta-band">
           <div className="wrap band-layout">
             <div>
-              <h2>Need pricing or a device recommendation?</h2>
+              <h2>
+                {t(
+                  "copy.home.quote_cta_heading",
+                  "Need pricing or a device recommendation?",
+                )}
+              </h2>
               <p>
-                Share your print volume, machine model or document workflow
-                challenge and our team will prepare a tailored quote.
+                {t(
+                  "copy.home.quote_cta_body",
+                  "Share your print volume, machine model or document workflow challenge and our team will prepare a tailored quote.",
+                )}
               </p>
             </div>
             <Link
@@ -161,7 +188,8 @@ export default function HomePage() {
               to="/contact"
               onClick={() => saveTopic("Request a quote")}
             >
-              Request a quote <ArrowRight size={16} aria-hidden="true" />
+              {t("copy.home.quote_cta_btn", "Request a quote")}{" "}
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </section>

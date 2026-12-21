@@ -3,11 +3,14 @@ import { ArrowRight } from "lucide-react";
 import LazySection from "../components/LazySection";
 import PageHero from "../components/PageHero";
 import Seo from "../components/Seo";
-import { serviceDetails, serviceMeta } from "../data/services";
+import { useContent } from '../context/ContentProvider';
+import { useCopy } from '../lib/copy';
 import { EMAIL, saveTopic } from "../lib/utils";
 
 export default function ServiceDetailPage() {
+  const { serviceDetails, serviceMeta } = useContent();
   const { slug } = useParams();
+  const t = useCopy();
   const paragraphs = serviceDetails[slug];
   const meta = serviceMeta[slug];
   if (!paragraphs || !meta) {
@@ -35,7 +38,9 @@ export default function ServiceDetailPage() {
               />
             </div>
             <div className="news-copy">
-              <p className="news-category">XRX service</p>
+              <p className="news-category">
+                {t('copy.service_detail.category_label', 'XRX service')}
+              </p>
               <h2>{meta.title}</h2>
               {paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
@@ -44,10 +49,11 @@ export default function ServiceDetailPage() {
                 <a
                   href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Enquiry: ${meta.title}`)}&body=${encodeURIComponent(`Hello XRX Technologies Team,\n\nI would like to ask about ${meta.title}.\n\n`)}`}
                 >
-                  Talk to our team
+                  {t('copy.service_detail.talk_to_our_team', 'Talk to our team')}
                 </a>
                 <Link to="/contact" onClick={() => saveTopic(meta.topic)}>
-                  Ask about {meta.title}{" "}
+                  {t('copy.service_detail.ask_about_prefix', 'Ask about')}{' '}
+                  {meta.title}{" "}
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>

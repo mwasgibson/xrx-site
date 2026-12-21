@@ -4,23 +4,33 @@ import LazySection from "../components/LazySection";
 import PageHero from "../components/PageHero";
 import Seo from "../components/Seo";
 import { productCategories } from "../data/catalog";
+import { useContent } from "../context/ContentProvider";
+import { useCopy } from "../lib/copy";
 import { saveTopic } from "../lib/utils";
 
 export default function ProductCategoryPage() {
   const { category } = useParams();
+  const { productCategories } = useContent();
+  const t = useCopy();
   const data = productCategories[category];
 
   if (!data) {
     return (
       <main id="main">
         <PageHero
-          title="Category not found"
-          lead="That product category is not available yet."
+          title={t(
+            "copy.product_category.not_found_title",
+            "Category not found",
+          )}
+          lead={t(
+            "copy.product_category.not_found_lead",
+            "That product category is not available yet.",
+          )}
         />
         <LazySection>
           <div className="wrap">
             <Link className="btn" to="/products">
-              Back to products
+              {t("copy.product_category.back_to_products", "Back to products")}
             </Link>
           </div>
         </LazySection>
@@ -67,10 +77,14 @@ export default function ProductCategoryPage() {
                     <span>{item.partNumber}</span>
                     <div className="row-actions">
                       <Link to={`/products/${category}/${item.slug}`}>
-                        View specs <ArrowRight size={14} aria-hidden="true" />
+                        {t("copy.product_category.view_specs", "View specs")}{" "}
+                        <ArrowRight size={14} aria-hidden="true" />
                       </Link>
                       <Link to="/contact" onClick={() => saveTopic(data.topic)}>
-                        Request a quote
+                        {t(
+                          "copy.product_category.request_a_quote",
+                          "Request a quote",
+                        )}
                       </Link>
                     </div>
                   </div>
@@ -84,7 +98,7 @@ export default function ProductCategoryPage() {
               to="/contact"
               onClick={() => saveTopic(data.topic)}
             >
-              Request a quote
+              {t("copy.product_category.request_a_quote", "Request a quote")}
             </Link>
           </div>
         </div>
