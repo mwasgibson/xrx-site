@@ -6,6 +6,7 @@ import Seo from "../components/Seo";
 import NotFoundPage from "./NotFoundPage";
 import { useContent } from '../context/ContentProvider';
 import { useCopy } from "../lib/copy";
+import { withBase } from '../lib/base';
 
 const SITE = "https://www.xrxtechnologies.co.ke";
 
@@ -62,7 +63,7 @@ export default function ArticlePage() {
           <article className="news-row">
             <div className="news-image">
               <img
-                src={article.image}
+                src={withBase(article.image)}
                 alt={article.title}
                 width="480"
                 height="420"

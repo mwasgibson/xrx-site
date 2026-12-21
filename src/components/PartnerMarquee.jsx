@@ -1,5 +1,6 @@
 import { partnerLogos } from '../data/catalog';
 import MarqueeControls from './MarqueeControls';
+import { withBase } from '../lib/base';
 
 export default function PartnerMarquee({ label = 'Technology partner logos' }) {
   return (
@@ -11,7 +12,7 @@ export default function PartnerMarquee({ label = 'Technology partner logos' }) {
             {partnerLogos.map(([name, src]) => (
               <li className="partner-logo" key={name}>
                 <img
-                  src={src}
+                  src={withBase(src)}
                   alt={duplicate ? '' : name}
                   loading="lazy"
                   decoding="async"

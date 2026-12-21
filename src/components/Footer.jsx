@@ -4,6 +4,7 @@ import FloatingBubbles from "./FloatingBubbles";
 import { useContent } from '../context/ContentProvider';
 import { useCopy } from '../lib/copy';
 import { getContact } from '../lib/liveContent';
+import { withBase } from '../lib/base';
 
 export default function Footer() {
   useContent();
@@ -17,7 +18,7 @@ export default function Footer() {
           <div>
             <div className="logo footer-logo" style={{ marginBottom: 12 }}>
               <img
-                src="/images/xrx-logo-dark.png"
+                src={withBase("/images/xrx-logo-dark.png")}
                 alt="XRX Technologies — Smart Solutions. Focused Expertise."
                 loading="lazy"
                 decoding="async"

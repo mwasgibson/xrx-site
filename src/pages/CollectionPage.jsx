@@ -8,6 +8,7 @@ import { saveTopic } from '../lib/utils';
 import { useContent } from '../context/ContentProvider';
 import { useCmsHero } from '../components/CmsContent';
 import { useCopy } from '../lib/copy';
+import { withBase } from '../lib/base';
 
 const PAGE_SIZE = 3;
 
@@ -67,7 +68,7 @@ export default function CollectionPage({ kind }) {
             {pageItems.map((item) => (
               <article className="news-row" key={item.to}>
                 <Link className="news-image" to={item.to} aria-label={`Explore ${item.title}`}>
-                  <img src={item.image} alt={item.imageAlt} width="640" height="480" loading="lazy" decoding="async" />
+                  <img src={withBase(item.image)} alt={item.imageAlt} width="640" height="480" loading="lazy" decoding="async" />
                 </Link>
                 <div className="news-copy">
                   <p className="news-category">{t(`copy.${area}.category_label`, product ? 'Product range' : 'XRX service')}</p>

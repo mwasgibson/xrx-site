@@ -5,6 +5,7 @@ import Seo from '../components/Seo';
 import { useContent } from '../context/ContentProvider';
 import { useCopy } from '../lib/copy';
 import { saveTopic } from '../lib/utils';
+import { withBase } from '../lib/base';
 
 export default function ProductDetailPage() {
   const { productCategories } = useContent();
@@ -43,7 +44,7 @@ export default function ProductDetailPage() {
           <div className="news-image product-detail-media">
             <img
               className="product-detail-image"
-              src={item.image}
+              src={withBase(item.image)}
               alt={item.imageAlt || item.name}
               width="640"
               height="480"

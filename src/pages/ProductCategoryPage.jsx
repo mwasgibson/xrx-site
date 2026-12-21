@@ -7,6 +7,7 @@ import { productCategories } from "../data/catalog";
 import { useContent } from "../context/ContentProvider";
 import { useCopy } from "../lib/copy";
 import { saveTopic } from "../lib/utils";
+import { withBase } from '../lib/base';
 
 export default function ProductCategoryPage() {
   const { category } = useParams();
@@ -57,7 +58,7 @@ export default function ProductCategoryPage() {
                   aria-label={`View specifications for ${item.name}`}
                 >
                   <img
-                    src={item.image}
+                    src={withBase(item.image)}
                     alt={item.imageAlt || item.name}
                     width="640"
                     height="480"

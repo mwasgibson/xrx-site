@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { useContent } from '../context/ContentProvider';
 import { useCopy } from '../lib/copy';
 import ScrollGlow from "./ScrollGlow";
+import { withBase } from '../lib/base';
 
 function buildNav(productCategories, serviceMeta, t) {
   const productChildren = Object.entries(productCategories || {}).map(([slug, category]) => [
@@ -36,7 +37,7 @@ function Logo() {
   return (
     <Link className="logo" to="/" aria-label="XRX Technologies home">
       <img
-        src="/images/xrx-logo-dark.png"
+        src={withBase("/images/xrx-logo-dark.png")}
         alt="XRX Technologies — Smart Solutions. Focused Expertise."
         width="124"
         height="40"

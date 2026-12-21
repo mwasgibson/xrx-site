@@ -11,12 +11,13 @@ import { useCopy } from "../lib/copy";
 import PartnerMarquee from "../components/PartnerMarquee";
 import MarqueeControls from "../components/MarqueeControls";
 import FloatingBubbles from "../components/FloatingBubbles";
+import { withBase } from '../lib/base';
 
 function HeroImage() {
   return (
     <div className="hero-art">
       <img
-        src="/images/products/altalink-b8100-bg2.jpg"
+        src={withBase("/images/products/altalink-b8100-bg2.jpg")}
         alt="Xerox AltaLink multifunction printer in an office"
         width="720"
         height="610"

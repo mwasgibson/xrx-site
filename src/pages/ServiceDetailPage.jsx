@@ -6,6 +6,7 @@ import Seo from "../components/Seo";
 import { useContent } from '../context/ContentProvider';
 import { useCopy } from '../lib/copy';
 import { EMAIL, saveTopic } from "../lib/utils";
+import { withBase } from '../lib/base';
 
 export default function ServiceDetailPage() {
   const { serviceDetails, serviceMeta } = useContent();
@@ -29,7 +30,7 @@ export default function ServiceDetailPage() {
           <article className="news-row service-detail-row">
             <div className="news-image product-detail-media">
               <img
-                src={meta.image}
+                src={withBase(meta.image)}
                 alt={meta.imageAlt || meta.title}
                 width="640"
                 height="480"

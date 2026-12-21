@@ -7,6 +7,7 @@ import Seo from "../components/Seo";
 import { useContent } from '../context/ContentProvider';
 import { useCmsHero } from "../components/CmsContent";
 import { useCopy } from "../lib/copy";
+import { withBase } from '../lib/base';
 
 const PAGE_SIZE = 3;
 
@@ -52,7 +53,7 @@ export default function NewsPage() {
                   aria-label={`Read ${article.title}`}
                 >
                   <img
-                    src={article.image}
+                    src={withBase(article.image)}
                     alt=""
                     loading="lazy"
                     decoding="async"
